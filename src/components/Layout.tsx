@@ -10,14 +10,16 @@ export function Layout() {
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <Header />
-      <main id="main" className="main">
-        <Outlet />
-      </main>
-      <Footer />
+      <div className="app-scroll">
+        <Header />
+        <main id="main" className="main">
+          <Outlet />
+        </main>
+        <Footer />
+      </div>
       <WhatsAppButton
         message={generalQuoteMessage()}
-        label="Quote"
+        label="WhatsApp Quote"
         variant="fab"
       />
     </div>
