@@ -1,0 +1,126 @@
+import { Link, useParams } from 'react-router-dom'
+import { Seo } from '../components/Seo'
+import { Breadcrumbs } from '../components/Breadcrumbs'
+import { FaqBlock } from '../components/FaqBlock'
+import { WhatsAppButton } from '../components/WhatsAppButton'
+import {
+  getCategory,
+  getBrandsByCategory,
+} from '../data/catalog'
+import { bmsFaqs } from '../data/faq'
+import { blogPosts } from '../data/blog'
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+} from '../lib/seo'
+import { generalQuoteMessage } from '../lib/whatsapp'
+import { NotFound } from './NotFound'
+
+export function CategoryPage() {
+  const { categorySlug } = useParams()
+  const category = categorySlug ? getCategory(categorySlug) : undefined
+  if (!category) return <NotFound />
+
+  const brands = getBrandsByCategory(category.id)
+  const relatedGuides =
+    category.id === 'bms'
+      ? blogPosts.filter((p) => p.category === 'BMS')
+      : blogPosts
+          .filter(
+            (p) =>
+              (category.id === 'lithium-batteries' && p.category === 'Lithium') ||
+              (category.id === 'solar-panels' && p.category === 'Solar') ||
+              (category.id === 'solar-systems' && p.category === 'Systems') ||
+              p.category === 'BMS',
+          )
+          .slice(0, 3)
+
+  const jsonLd: { id: string; data: unknown }[] = [
+    {
+      id: 'ld-breadcrumb',
+      data: breadcrumbJsonLd([
+        { name: 'Home', path: '/' },
+        { name: 'Products', path: '/products' },
+        { name: category.name, path: `/products/${category.slug}` },
+      ]),
+    },
+  ]
+  if (category.id === 'bms') {
+    jsonLd.push({ id: 'ld-faq', data: faqJsonLd(bmsFaqs) })
+  }
+
+  return (
+    <>
+      <Seo
+        title={category.seoTitle}
+        description={category.seoDescription}
+        path={`/products/${category.slug}`}
+        image={category.image}
+        jsonLd={jsonLd}
+      />
+      <div className="page-hero page-hero--split">
+        <div>
+          <Breadcrumbs
+            items={[
+              { name: 'Home', path: '/' },
+              { name: 'Products', path: '/products' },
+              { name: category.name },
+            ]}
+          />
+          <h1>{category.name}</h1>
+          <p>{category.headline}</p>
+          <p>{category.summary}</p>
+          <WhatsAppButton
+            message={generalQuoteMessage(category.name)}
+            label={`Quote ${category.shortName}`}
+          />
+        </div>
+        <img
+          src={category.image}
+          alt={`${category.name} available from B-RUQ Karachi`}
+          className="page-hero__img"
+        />
+      </div>
+
+      <section className="section" aria-labelledby="brands-heading">
+        <h2 id="brands-heading">Brands</h2>
+        <div className="brand-grid">
+          {brands.map((b) => (
+            <Link
+              key={b.id}
+              to={`/products/${category.slug}/${b.slug}`}
+              className="brand-card"
+            >
+              <img src={b.image} alt="" loading="lazy" />
+              <h3>{b.name}</h3>
+              <p>{b.summary}</p>
+              {b.placeholder ? (
+                <span className="badge">Catalog · confirm stock</span>
+              ) : null}
+              {b.origin ? <p className="muted">{b.origin}</p> : null}
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {relatedGuides.length > 0 ? (
+        <section className="section" aria-labelledby="related-guides">
+          <h2 id="related-guides">Related guides</h2>
+          <ul className="link-list">
+            {relatedGuides.map((p) => (
+              <li key={p.slug}>
+                <Link to={`/blog/${p.slug}`}>{p.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {category.id === 'bms' ? (
+        <div className="section">
+          <FaqBlock title="BMS FAQs" faqs={bmsFaqs} />
+        </div>
+      ) : null}
+    </>
+  )
+}
