@@ -10,7 +10,7 @@ export function Contact() {
     <>
       <Seo
         title="Contact B-RUQ Karachi | WhatsApp Quote | Saddar Odean Center"
-        description="Contact B-RUQ at M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi. WhatsApp for lithium, BMS, solar panel, and full setup quotes."
+        description="Visit B-RUQ at M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi, or WhatsApp a quote. Quotes and delivery cover all of Pakistan."
         path="/contact"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
@@ -31,7 +31,10 @@ export function Contact() {
           ]}
         />
         <h1>Contact</h1>
-        <p>Visit our Saddar location or request a WhatsApp quote.</p>
+        <p>
+          Visit the Saddar showroom or WhatsApp a quote. Quotes and delivery
+          cover all of Pakistan.
+        </p>
       </div>
       <div className="section contact-grid">
         <div>
@@ -63,7 +66,7 @@ export function Contact() {
             alt=""
             loading="lazy"
           />
-          <p className="muted">Regal Chowk · Saddar · Karachi</p>
+          <p className="muted">Showroom: Regal Chowk, Saddar, Karachi. Delivery across Pakistan.</p>
         </div>
       </div>
     </>

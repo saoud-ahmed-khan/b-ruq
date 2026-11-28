@@ -10,7 +10,7 @@ export function About() {
     <>
       <Seo
         title="About B-RUQ Karachi | Lithium, BMS, Solar Panels & Setups"
-        description="B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups from Odean Center, Saddar, Karachi — trading via ABZ Solar Energy."
+        description="B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom at Odean Center, Saddar, Karachi. Quotes and delivery cover all of Pakistan. Trading via ABZ Solar Energy."
         path="/about"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
@@ -42,9 +42,9 @@ export function About() {
           <strong>solar panels</strong>, and <strong>full solar setups</strong>.
         </p>
         <p>
-          Products are imported from China and sold locally across Pakistan.
-          Trading identity: {SITE.tradingAs}. Our showroom address is{' '}
-          {SITE.address.full}.
+          Products are imported from China. Visit the showroom or WhatsApp a
+          quote. Quotes and delivery cover all of Pakistan. Trading identity:{' '}
+          {SITE.tradingAs}. Showroom: {SITE.address.full}.
         </p>
         <h2>Why our guides emphasize BMS</h2>
         <p>

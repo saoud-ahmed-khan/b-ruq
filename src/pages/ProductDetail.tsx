@@ -34,7 +34,7 @@ export function ProductDetail() {
   const title = isBms
     ? `${variant.name} Karachi | Daly BMS Pakistan | B-RUQ`
     : `${variant.name} | ${brand.name} | B-RUQ Karachi`
-  const description = `${variant.shortDescription} Available from B-RUQ, Saddar Karachi. WhatsApp for a quote — no online prices.`
+  const description = `${variant.shortDescription} Showroom in Saddar, Karachi. WhatsApp for a quote and delivery across Pakistan — no online prices.`
 
   const guides =
     category.id === 'bms'

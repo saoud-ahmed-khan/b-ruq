@@ -12,7 +12,7 @@ export const SITE = {
   tagline: 'Power Today... Better Tomorrow',
   categoryLine: 'LITHIUM BATTERIES · BMS · SOLAR',
   description:
-    'B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and complete solar setups in Karachi and across Pakistan. WhatsApp quoting from Saddar — no online prices.',
+    'B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and complete solar setups. Visit the Saddar, Karachi showroom or WhatsApp a quote. Quotes and delivery cover all of Pakistan. No online prices.',
   address: {
     street: 'M-18, 1st Floor, Odean Center, Regal Chowk, Saddar',
     city: 'Karachi',

@@ -68,7 +68,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/lithium-battery.jpg',
     seoTitle: 'B-RUQ Lithium Batteries Karachi | LiFePO4 12V 24V 48V Pakistan',
     seoDescription:
-      'Buy B-RUQ LiFePO4 lithium batteries in Karachi. 12V, 24V, 48V/51.2V packs for solar, UPS, and commercial storage — WhatsApp quote from Saddar.',
+      'B-RUQ LiFePO4 lithium batteries. 12V, 24V, and 48V/51.2V packs for solar and UPS. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
   },
   {
     id: 'bms',
@@ -81,7 +81,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/circuit-board.jpg',
     seoTitle: 'Daly BMS Karachi | YH YK YM Battery Management System Pakistan | B-RUQ',
     seoDescription:
-      'Daly YH, YK, YM BMS and LCD displays in Karachi. B-RUQ supplies Chinese BMS for LiFePO4 packs — WhatsApp quote from Saddar, Pakistan.',
+      'Daly YH, YK, and YM BMS and LCD displays. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
   },
   {
     id: 'solar-panels',
@@ -94,7 +94,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/solar-panel.jpg',
     seoTitle: 'Solar Panels Karachi | Mono PERC Modules Pakistan | B-RUQ',
     seoDescription:
-      'Solar panels for Karachi homes and businesses. Common 550W–700W mono modules with WhatsApp quoting from B-RUQ Saddar.',
+      'Solar panels for homes and businesses. Common 550W–700W mono modules. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
   },
   {
     id: 'solar-systems',
@@ -107,7 +107,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/solar-roof.jpg',
     seoTitle: 'Solar System Setup Karachi | 3kW 5kW 10kW Lithium Kits Pakistan',
     seoDescription:
-      'Complete solar system setups in Karachi with lithium batteries and BMS. 3kW to 10kW packages — custom WhatsApp quotes from B-RUQ.',
+      'Complete solar system setups with lithium batteries and BMS. 3kW to 10kW packages. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
   },
 ]
 

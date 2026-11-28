@@ -120,10 +120,10 @@ export function BlogPostPage() {
           {post.faq?.length ? <FaqBlock faqs={post.faq} /> : null}
 
           <div className="article__cta">
-            <h2>Need a quote from Karachi?</h2>
+            <h2>Visit the store or WhatsApp a quote</h2>
             <p>
-              B-RUQ supplies lithium batteries, BMS, solar panels, and full
-              setups from Saddar.
+              The showroom is in Saddar, Karachi. Quotes and delivery cover all
+              of Pakistan.
             </p>
             <WhatsAppButton
               message={generalQuoteMessage(post.focusKeyword)}

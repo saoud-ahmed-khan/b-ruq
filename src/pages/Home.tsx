@@ -47,7 +47,7 @@ export function Home() {
         </div>
         <div className="hero__content">
           <img
-            src={SITE.logoPath}
+            src="/images/b-ruq-logo-hero.png"
             alt="B-RUQ"
             className="hero__logo"
             width={280}
@@ -58,7 +58,8 @@ export function Home() {
           </h1>
           <p className="hero__lede">
             B-RUQ supplies LiFePO4 lithium, Daly &amp; Chinese BMS, solar modules,
-            and complete kits from Saddar, Karachi. Quote on WhatsApp — no online prices.
+            and complete kits. Visit the Saddar showroom or WhatsApp a quote.
+            We quote and deliver across Pakistan. No online prices.
           </p>
           <div className="hero__ctas">
             <Link to="/products" className="btn btn--gold">
@@ -190,8 +191,9 @@ export function Home() {
       </section>
 
       <section className="section cta-band" aria-labelledby="cta-heading">
-        <h2 id="cta-heading">Visit Saddar or WhatsApp a quote</h2>
+        <h2 id="cta-heading">Visit the store or WhatsApp a quote</h2>
         <p>{SITE.address.full}</p>
+        <p>Quotes and delivery cover all of Pakistan.</p>
         <WhatsAppButton message={generalQuoteMessage()} label="Chat on WhatsApp" />
       </section>
 

@@ -9,7 +9,7 @@ export function Products() {
     <>
       <Seo
         title="Products | Lithium Batteries, BMS, Solar Panels & Systems | B-RUQ Karachi"
-        description="Browse B-RUQ products in Karachi: LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. WhatsApp quotes only."
+        description="Browse B-RUQ LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan."
         path="/products"
         jsonLd={[
           {

@@ -428,9 +428,13 @@ p {
 }
 
 .hero__logo {
-  width: min(260px, 70vw);
-  margin-bottom: 1rem;
-  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.55));
+  width: min(280px, 72vw);
+  height: auto;
+  margin: 0 0 1.15rem;
+  background: transparent;
+  filter:
+    drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55))
+    drop-shadow(0 0 18px rgba(212, 175, 55, 0.28));
   animation: fadeUp 0.8s 0.15s ease both;
 }
 

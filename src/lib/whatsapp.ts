@@ -30,6 +30,6 @@ export function generalQuoteMessage(topic?: string): string {
     topic
       ? `I am interested in: ${topic}.`
       : `I am interested in your lithium batteries, BMS, solar panels, or full solar setups.`,
-    `Please share availability from your Saddar, Karachi store.`,
+    `I can visit the Saddar, Karachi showroom, or I need a quote and delivery anywhere in Pakistan.`,
   ].join('\n')
 }

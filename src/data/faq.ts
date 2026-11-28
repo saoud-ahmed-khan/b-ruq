@@ -4,7 +4,7 @@ export const homeFaqs = [
   {
     question: 'What does B-RUQ sell in Karachi?',
     answer:
-      'B-RUQ sells four equal product lines: B-RUQ LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and full solar system setups. Visit us at Odean Center, Regal Chowk, Saddar, or WhatsApp for a quote.',
+      'B-RUQ sells four equal product lines: B-RUQ LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and full solar system setups. Visit the showroom at Odean Center, Regal Chowk, Saddar, Karachi, or WhatsApp for a quote. Quotes and delivery cover all of Pakistan.',
   },
   {
     question: 'Which Daly BMS models are available?',
@@ -24,7 +24,7 @@ export const homeFaqs = [
   {
     question: 'Where is B-RUQ located?',
     answer:
-      'M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi, Pakistan. We supply customers across Karachi and Pakistan.',
+      'The showroom is M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi, Pakistan. Quotes and delivery cover all of Pakistan.',
   },
 ]
 
