@@ -4,6 +4,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqBlock } from '../components/FaqBlock'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { getPost, blogPosts } from '../data/blog'
+import { SITE } from '../data/site'
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -122,8 +123,8 @@ export function BlogPostPage() {
           <div className="article__cta">
             <h2>Visit the store or WhatsApp a quote</h2>
             <p>
-              The showroom is in Saddar, Karachi. Quotes and delivery cover all
-              of Pakistan.
+              The showroom is in Saddar, Karachi. Open {SITE.hours}. Quotes and
+              delivery cover all of Pakistan.
             </p>
             <WhatsAppButton
               message={generalQuoteMessage(post.focusKeyword)}

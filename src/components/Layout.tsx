@@ -19,7 +19,7 @@ export function Layout() {
       </div>
       <WhatsAppButton
         message={generalQuoteMessage()}
-        label="WhatsApp Quote"
+        label="Request quote"
         variant="fab"
       />
     </div>

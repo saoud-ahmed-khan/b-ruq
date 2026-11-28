@@ -1,10 +1,11 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { FaqBlock } from '../components/FaqBlock'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { categories, getFeaturedVariants, getBrandById } from '../data/catalog'
 import { blogPosts } from '../data/blog'
-import { homeFaqs, bmsFaqs } from '../data/faq'
+import { homeFaqs } from '../data/faq'
 import { SITE } from '../data/site'
 import {
   breadcrumbJsonLd,
@@ -13,11 +14,23 @@ import {
 } from '../lib/seo'
 import { generalQuoteMessage, productQuoteMessage } from '../lib/whatsapp'
 
+const tileNotes: Record<string, string> = {
+  'lithium-batteries': '12V, 24V, and 48V LiFePO4 packs.',
+  bms: 'Daly, JBD, and JK boards.',
+  'solar-panels': 'Longi, JA, and Jinko modules.',
+  'solar-systems': 'Home and shop kits, quoted to size.',
+}
+
 export function Home() {
-  const featured = getFeaturedVariants(8)
-  const bmsPosts = blogPosts.filter((p) => p.category === 'BMS')
-  const otherPosts = blogPosts.filter((p) => p.category !== 'BMS').slice(0, 2)
-  const faqs = [...homeFaqs, ...bmsFaqs]
+  const featured = getFeaturedVariants(4)
+  const bmsPosts = blogPosts.filter((p) => p.category === 'BMS').slice(0, 1)
+  const otherPosts = blogPosts.filter((p) => p.category !== 'BMS').slice(0, 1)
+  const faqs = homeFaqs.slice(0, 4)
+
+  useEffect(() => {
+    document.documentElement.classList.add('is-home')
+    return () => document.documentElement.classList.remove('is-home')
+  }, [])
 
   return (
     <>
@@ -25,7 +38,7 @@ export function Home() {
         title="B-RUQ Karachi | Lithium Batteries, Daly BMS, Solar Panels & Full Setups"
         description={SITE.description}
         path="/"
-        image="/images/products/solar-roof.jpg"
+        image="/images/products/ev-bikes-showroom.jpg"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
           {
@@ -36,10 +49,10 @@ export function Home() {
         ]}
       />
 
-      <section className="hero" aria-labelledby="hero-heading">
+      <section className="hero home-slide" aria-labelledby="hero-heading">
         <div className="hero__media" aria-hidden="true">
           <img
-            src="/images/products/solar-roof.jpg"
+            src="/images/products/ev-bikes-showroom.jpg"
             alt=""
             className="hero__bg"
           />
@@ -53,13 +66,13 @@ export function Home() {
             width={280}
             height={160}
           />
+          <p className="hero__kicker">Saddar showroom · EV &amp; lithium</p>
           <h1 id="hero-heading" className="hero__title">
             Power for Pakistan — batteries, BMS, panels &amp; full solar setups
           </h1>
           <p className="hero__lede">
-            B-RUQ supplies LiFePO4 lithium, Daly &amp; Chinese BMS, solar modules,
-            and complete kits. Visit the Saddar showroom or WhatsApp a quote.
-            We quote and deliver across Pakistan. No online prices.
+            Lithium batteries, BMS, solar panels, and full kits. Showroom in
+            Saddar. Quotes and delivery across Pakistan.
           </p>
           <div className="hero__ctas">
             <Link to="/products" className="btn btn--gold">
@@ -70,62 +83,77 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section categories-section" aria-labelledby="cat-heading">
-        <div className="section__intro">
-          <p className="eyebrow">Four product lines</p>
-          <h2 id="cat-heading">Everything for modern solar power</h2>
-          <p>
-            Lithium batteries, battery management systems, solar panels, and
-            packaged solar setups — each sold as a first-class line from our
-            Karachi storefront.
-          </p>
-        </div>
-        <div className="category-grid">
-          {categories.map((c) => (
-            <Link
-              key={c.id}
-              to={`/products/${c.slug}`}
-              className="category-tile"
-            >
-              <img src={c.image} alt="" loading="lazy" />
-              <div>
-                <h3>{c.name}</h3>
-                <p>{c.summary}</p>
-                <span className="text-link">Explore {c.shortName}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="section discover-bms" aria-labelledby="bms-discover">
-        <div className="discover-bms__panel">
-          <p className="eyebrow">Buyer guides · search focus</p>
-          <h2 id="bms-discover">Need a Daly or Chinese BMS?</h2>
-          <p>
-            Pakistan has fewer clear BMS resources than battery or panel shops.
-            Our guides walk through Daly YH / YK / YM sizing, series count, and
-            JBD / JK alternatives — then link you back to live catalog SKUs.
-          </p>
-          <div className="pill-row" role="list">
-            <Link to="/products/bms/daly" className="pill" role="listitem">
-              Daly BMS
-            </Link>
-            <Link to="/blog/how-to-choose-bms-lifepo4-pakistan" className="pill" role="listitem">
-              How to choose a BMS
-            </Link>
-            <Link to="/blog/daly-yh-yk-ym-bms-explained" className="pill" role="listitem">
-              YH · YK · YM explained
-            </Link>
+      <section className="home-band" aria-labelledby="cat-heading">
+        <div className="home-band__inner">
+          <header className="section-head">
+            <span className="section-head__index" aria-hidden="true">01</span>
+            <div>
+              <p className="eyebrow">Product lines</p>
+              <h2 id="cat-heading">Shop the range</h2>
+              <p className="section-head__note">
+                Batteries, BMS boards, panels, and complete solar kits.
+              </p>
+            </div>
+          </header>
+          <div className="category-grid">
+            {categories.map((c) => (
+              <Link
+                key={c.id}
+                to={`/products/${c.slug}`}
+                className="category-tile"
+              >
+                <img src={c.image} alt="" loading="lazy" />
+                <div>
+                  <h3>{c.name}</h3>
+                  <p>{tileNotes[c.id]}</p>
+                  <span className="text-link">Explore {c.shortName}</span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="featured-heading">
-        <div className="section__intro">
-          <p className="eyebrow">Featured</p>
-          <h2 id="featured-heading">Popular across all lines</h2>
+      <section className="home-band" aria-labelledby="bms-discover">
+        <div className="home-band__inner">
+          <header className="section-head">
+            <span className="section-head__index" aria-hidden="true">02</span>
+            <div>
+              <p className="eyebrow">BMS</p>
+              <h2 id="bms-discover">Pick the right board</h2>
+              <p className="section-head__note">
+                Daly YH, YK, and YM, plus JBD and JK.
+              </p>
+            </div>
+          </header>
+          <div className="discover-bms__panel">
+            <div className="pill-row" role="list">
+              <Link to="/products/bms/daly" className="pill" role="listitem">
+                Daly BMS
+              </Link>
+              <Link to="/blog/how-to-choose-bms-lifepo4-pakistan" className="pill" role="listitem">
+                How to choose a BMS
+              </Link>
+              <Link to="/blog/daly-yh-yk-ym-bms-explained" className="pill" role="listitem">
+                YH · YK · YM explained
+              </Link>
+            </div>
+          </div>
         </div>
+      </section>
+
+      <section className="home-band" aria-labelledby="featured-heading">
+        <div className="home-band__inner">
+          <header className="section-head">
+            <span className="section-head__index" aria-hidden="true">03</span>
+            <div>
+              <p className="eyebrow">Featured</p>
+              <h2 id="featured-heading">Packs people ask for</h2>
+              <p className="section-head__note">
+                A few lithium lines we quote most often.
+              </p>
+            </div>
+          </header>
         <div className="product-grid">
           {featured.map((v) => {
             const brand = getBrandById(v.brandId)
@@ -152,26 +180,30 @@ export function Home() {
                       product: v.name,
                       sku: v.sku,
                     })}
-                    label="Quote this"
+                    label="Request quote"
                     variant="ghost"
                   />
                 </div>
               </article>
             )
           })}
+          </div>
         </div>
       </section>
 
-      <section className="section section--tight" aria-labelledby="guides-heading">
-        <div className="section__intro">
-          <p className="eyebrow">Guides</p>
-          <h2 id="guides-heading">Answers from real buyer questions</h2>
-          <p>
-            Written from public forum threads — with source links on every post.
-            BMS topics lead for discovery; lithium, panels, and systems stay covered.
-          </p>
-        </div>
-        <div className="guide-grid">
+      <section className="home-band" aria-labelledby="guides-heading">
+        <div className="home-band__inner">
+          <header className="section-head">
+            <span className="section-head__index" aria-hidden="true">04</span>
+            <div>
+              <p className="eyebrow">Guides</p>
+              <h2 id="guides-heading">Read before you buy</h2>
+              <p className="section-head__note">
+                Short answers from questions we hear in the shop.
+              </p>
+            </div>
+          </header>
+          <div className="guide-grid">
           {[...bmsPosts, ...otherPosts].map((p) => (
             <article key={p.slug} className="guide-card">
               <Link to={`/blog/${p.slug}`}>
@@ -183,23 +215,45 @@ export function Home() {
             </article>
           ))}
         </div>
-        <p className="section__more">
-          <Link to="/blog" className="text-link">
-            View all guides
-          </Link>
-        </p>
+          <p className="section__more">
+            <Link to="/blog" className="text-link">
+              View all guides
+            </Link>
+          </p>
+        </div>
       </section>
 
-      <section className="section cta-band" aria-labelledby="cta-heading">
-        <h2 id="cta-heading">Visit the store or WhatsApp a quote</h2>
-        <p>{SITE.address.full}</p>
-        <p>Quotes and delivery cover all of Pakistan.</p>
-        <WhatsAppButton message={generalQuoteMessage()} label="Chat on WhatsApp" />
+      <section className="home-band home-band--cta" aria-labelledby="cta-heading">
+        <div className="home-band__inner">
+          <header className="section-head section-head--center">
+            <span className="section-head__index" aria-hidden="true">05</span>
+            <div>
+              <p className="eyebrow">Showroom</p>
+              <h2 id="cta-heading">Visit or request a quote</h2>
+              <p className="section-head__note">
+                {SITE.address.full}. Open {SITE.hours}. Delivery across Pakistan.
+              </p>
+            </div>
+          </header>
+          <WhatsAppButton message={generalQuoteMessage()} label="Request quote" />
+        </div>
       </section>
 
-      <div className="section">
-        <FaqBlock faqs={faqs} />
-      </div>
+      <section className="home-band" aria-labelledby="faq-heading">
+        <div className="home-band__inner">
+          <header className="section-head">
+            <span className="section-head__index" aria-hidden="true">06</span>
+            <div>
+              <p className="eyebrow">Questions</p>
+              <h2 id="faq-heading">From the shop floor</h2>
+              <p className="section-head__note">
+                The short version. Message us for a pack sized to your load.
+              </p>
+            </div>
+          </header>
+          <FaqBlock faqs={faqs} embedded />
+        </div>
+      </section>
     </>
   )
 }

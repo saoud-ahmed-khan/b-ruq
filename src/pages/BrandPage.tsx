@@ -105,7 +105,7 @@ export function BrandPage() {
                       product: v.name,
                       sku: v.sku,
                     })}
-                    label="Quote this"
+                    label="Request quote"
                     variant="ghost"
                   />
                 </div>

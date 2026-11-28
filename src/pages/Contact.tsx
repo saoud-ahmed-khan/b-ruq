@@ -32,8 +32,8 @@ export function Contact() {
         />
         <h1>Contact</h1>
         <p>
-          Visit the Saddar showroom or WhatsApp a quote. Quotes and delivery
-          cover all of Pakistan.
+          Visit the Saddar showroom or WhatsApp a quote. Open {SITE.hours}.
+          Quotes and delivery cover all of Pakistan.
         </p>
       </div>
       <div className="section contact-grid">
@@ -66,7 +66,7 @@ export function Contact() {
             alt=""
             loading="lazy"
           />
-          <p className="muted">Showroom: Regal Chowk, Saddar, Karachi. Delivery across Pakistan.</p>
+          <p className="muted">Showroom: Regal Chowk, Saddar, Karachi. Open {SITE.hours}. Delivery across Pakistan.</p>
         </div>
       </div>
     </>

@@ -115,7 +115,7 @@ export function ProductDetail() {
               product: variant.name,
               sku: variant.sku,
             })}
-            label="WhatsApp quote for this product"
+            label="Request quote"
           />
         </div>
       </div>

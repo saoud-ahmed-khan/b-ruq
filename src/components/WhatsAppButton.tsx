@@ -6,13 +6,15 @@ interface Props {
   label?: string
   variant?: 'primary' | 'ghost' | 'fab'
   className?: string
+  showIcon?: boolean
 }
 
 export function WhatsAppButton({
   message,
-  label = 'WhatsApp Quote',
+  label = 'Request quote',
   variant = 'primary',
   className = '',
+  showIcon = true,
 }: Props) {
   const href = buildWhatsAppUrl(message)
   return (
@@ -23,7 +25,7 @@ export function WhatsAppButton({
       className={`wa-btn wa-btn--${variant} ${className}`.trim()}
       aria-label={`${label} — opens WhatsApp`}
     >
-      <WhatsAppIcon />
+      {showIcon ? <WhatsAppIcon /> : null}
       <span>{label}</span>
       {SITE.whatsappIsPlaceholder && variant !== 'fab' ? (
         <span className="wa-btn__hint">Number pending</span>

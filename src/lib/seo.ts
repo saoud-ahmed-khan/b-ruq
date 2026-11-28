@@ -116,7 +116,7 @@ export function localBusinessJsonLd() {
       latitude: SITE.geo.latitude,
       longitude: SITE.geo.longitude,
     },
-    openingHours: 'Mo-Sa 10:00-19:00',
+    openingHours: 'Mo-Sa 11:00-21:00',
     priceRange: '$$',
     areaServed: [
       { '@type': 'City', name: 'Karachi' },

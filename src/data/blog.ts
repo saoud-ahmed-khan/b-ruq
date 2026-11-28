@@ -206,7 +206,7 @@ export const blogPosts: BlogPost[] = [
     seoDescription:
       'Should you buy lithium or tubular for a Pakistan home inverter? Summary of r/SolarPakistan advice plus LiFePO4 depth-of-discharge basics — and why BMS compatibility still matters.',
     image: '/images/products/lithium-battery.jpg',
-    imageAlt: 'Lithium battery pack for solar and inverter backup',
+    imageAlt: 'Lithium e-bike battery mounted on a rear rack',
     sections: [
       {
         heading: 'The question from r/SolarPakistan',

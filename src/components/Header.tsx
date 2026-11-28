@@ -37,19 +37,6 @@ export function Header() {
           </span>
         </Link>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="primary-nav"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">Menu</span>
-          <span />
-          <span />
-          <span />
-        </button>
-
         <nav
           id="primary-nav"
           className={`primary-nav ${open ? 'is-open' : ''}`}
@@ -70,10 +57,26 @@ export function Header() {
           </ul>
           <WhatsAppButton
             message={generalQuoteMessage()}
-            label="Quote"
+            label="Request quote"
             className="header-wa"
+            showIcon={false}
           />
         </nav>
+
+        <div className="header-tools">
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="primary-nav"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="sr-only">{open ? 'Close menu' : 'Menu'}</span>
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </header>
   )

@@ -44,7 +44,7 @@ export const SITE = {
   ).replace(/\/$/, ''),
   logoPath: '/images/b-ruq-logo.png',
   emailPlaceholder: 'quotes@b-ruq.pk',
-  hours: 'Mon–Sat 10:00–19:00 PKT',
+  hours: 'Mon–Sat 11:00–21:00 PKT',
   /** Discovery / SEO keyword set — BMS terms weighted, all lines present */
   keywords: [
     'BMS Karachi',

@@ -72,7 +72,7 @@ export function CategoryPage() {
           <p>{category.summary}</p>
           <WhatsAppButton
             message={generalQuoteMessage(category.name)}
-            label={`Quote ${category.shortName}`}
+            label="Request quote"
           />
         </div>
         <img

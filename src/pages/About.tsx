@@ -44,7 +44,7 @@ export function About() {
         <p>
           Products are imported from China. Visit the showroom or WhatsApp a
           quote. Quotes and delivery cover all of Pakistan. Trading identity:{' '}
-          {SITE.tradingAs}. Showroom: {SITE.address.full}.
+          {SITE.tradingAs}. Showroom: {SITE.address.full}. Open {SITE.hours}.
         </p>
         <h2>Why our guides emphasize BMS</h2>
         <p>
@@ -56,7 +56,7 @@ export function About() {
         </p>
         <h2>How buying works</h2>
         <p>
-          There are no prices on this website. Use WhatsApp Quote buttons —
+          There are no prices on this website. Use Request quote —
           messages are prefilled with product context — and we confirm stock and
           pricing directly.
         </p>
