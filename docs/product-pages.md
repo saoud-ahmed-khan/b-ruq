@@ -1,6 +1,6 @@
 # Product pages
 
-A product page is one catalog item. The address looks like https://b-ruq.com/products/lithium-batteries/b-ruq/12v-100ah-lifepo4.
+A product page is one catalog item. The address looks like https://www.b-ruq.com/products/lithium-batteries/b-ruq/12v-100ah-lifepo4.
 
 A reader sees the product name, a short description, the photo for that line, and a request-quote button. The WhatsApp message includes the product name so the shop knows what was opened. The page does not show a price, a discount, or a rating.
 

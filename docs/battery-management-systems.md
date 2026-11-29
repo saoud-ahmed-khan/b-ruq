@@ -1,6 +1,6 @@
 # Battery management systems
 
-The BMS category is https://b-ruq.com/products/bms.
+The BMS category is https://www.b-ruq.com/products/bms.
 
 This page is for battery management boards. A reader can open four brand groups:
 

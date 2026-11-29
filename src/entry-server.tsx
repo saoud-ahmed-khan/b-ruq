@@ -6,6 +6,10 @@ import { SeoSinkContext, type SeoHead } from './lib/seoSink'
 import { renderHeadHtml } from './lib/seo'
 import { categories, brands, variants } from './data/catalog'
 import { blogPosts } from './data/blog'
+import { SITE } from './data/site'
+
+/** The live origin, so the sitemap matches the canonicals. */
+export const siteUrl = SITE.siteUrl
 
 export interface RenderedPage {
   html: string

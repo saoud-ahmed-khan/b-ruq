@@ -13,14 +13,13 @@ const root = path.resolve(import.meta.dirname, '..')
 const dist = path.join(root, 'dist')
 // /products is served from products.html, so the URL keeps no trailing slash and matches the canonical.
 const ssrDir = path.join(root, 'dist-ssr')
-const SITE_URL = 'https://b-ruq.com'
 
 const template = await readFile(path.join(dist, 'index.html'), 'utf8')
 if (!template.includes('<!--seo:start-->') || !template.includes('<!--app-->')) {
   throw new Error('index.html is missing the <!--seo:start--> or <!--app--> marker')
 }
 
-const { render, routes } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { render, routes, siteUrl: SITE_URL } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 
 function page(url) {
   const { html, head } = render(url)

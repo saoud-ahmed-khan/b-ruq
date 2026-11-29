@@ -17,7 +17,7 @@ import {
   type LoadRow,
 } from '../lib/loadEstimate'
 import { downloadLoadPdf } from '../lib/loadPdf'
-import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from '../lib/seo'
+import { absoluteUrl, breadcrumbJsonLd, BUSINESS_ID, faqJsonLd } from '../lib/seo'
 
 const pageTitle = 'Solar Load Calculator Pakistan | Panels, Battery & BMS Size | B-RUQ'
 const pageDescription =
@@ -247,7 +247,7 @@ export function LoadCalculator() {
               isAccessibleForFree: true,
               areaServed: { '@type': 'Country', name: 'Pakistan' },
               offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
-              provider: { '@id': 'https://b-ruq.com/#business' },
+              provider: { '@id': BUSINESS_ID },
             },
           },
         ]}
