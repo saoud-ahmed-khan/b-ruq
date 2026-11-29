@@ -1,6 +1,6 @@
 # Home
 
-The home page is the front door of B-RUQ. The address is https://b-ruq.com/.
+The home page is the front door of B-RUQ. The address is https://www.b-ruq.com/.
 
 A reader sees the B-RUQ logo, the headline about batteries, BMS, panels, and full solar setups, a short paragraph, and two actions: browse products, or request a quote on WhatsApp. The banner behind that text is a photo of electric scooters, an electric car, solar panels, and a battery cabinet, with a dark overlay so the words stay readable. There is no extra kicker line above the headline.
 

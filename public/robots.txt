@@ -1,6 +1,6 @@
-# B-RUQ — https://b-ruq.com
+# B-RUQ — https://www.b-ruq.com
 User-agent: *
 Allow: /
 Disallow: /404
 
-Sitemap: https://b-ruq.com/sitemap.xml
+Sitemap: https://www.b-ruq.com/sitemap.xml

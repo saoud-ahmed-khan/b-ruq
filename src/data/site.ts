@@ -40,7 +40,7 @@ export const SITE = {
     return !n || n === '923000000000'
   })(),
   /** Public canonical origin. Do not swap this for the dev server origin. */
-  siteUrl: 'https://b-ruq.com',
+  siteUrl: 'https://www.b-ruq.com',
   logoPath: '/images/b-ruq-logo-512.png',
   hours: 'Mon–Sat 11:00–21:00 PKT',
   /**

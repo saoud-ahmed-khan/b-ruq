@@ -1,6 +1,6 @@
 # Full solar setups
 
-The full solar setups category is https://b-ruq.com/products/solar-systems.
+The full solar setups category is https://www.b-ruq.com/products/solar-systems.
 
 This page is for packaged systems under the B-RUQ Systems brand: a 3 kW residential setup, a 5 kW hybrid home setup, a 10 kW commercial or large-home setup, and a custom solar plus lithium design. Each item opens its own page.
 

@@ -1,6 +1,6 @@
 # Products
 
-The products page is https://b-ruq.com/products.
+The products page is https://www.b-ruq.com/products.
 
 It is the index of everything B-RUQ sells. A reader sees the four lines as equal choices:
 

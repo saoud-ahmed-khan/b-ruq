@@ -1,6 +1,6 @@
 # Load calculator
 
-The load calculator is https://b-ruq.com/load-calculator. It is not in the header menu. A Load calculator button stays at the bottom corner of the other pages and opens it. On the calculator page that button is hidden so it does not cover the form. Request quote stays in the corner.
+The load calculator is https://www.b-ruq.com/load-calculator. It is not in the header menu. A Load calculator button stays at the bottom corner of the other pages and opens it. On the calculator page that button is hidden so it does not cover the form. Request quote stays in the corner.
 
 The page gives a sizing idea for a day in Pakistan. It is not a final design. The form lists common loads. An inverter ceiling fan starts at 50 W. Count is a number field. Watts and hours are typed by the reader. Hours above 24 are rejected. A reader can add another machine and type its name and watts.
 

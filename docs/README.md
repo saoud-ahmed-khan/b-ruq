@@ -1,6 +1,6 @@
 # B-RUQ site notes
 
-These notes describe what each page and feature does for a reader. The public site is https://b-ruq.com. The site does not show prices. Quotes are on WhatsApp.
+These notes describe what each page and feature does for a reader. The public site is https://www.b-ruq.com. The site does not show prices. Quotes are on WhatsApp.
 
 ## Pages
 

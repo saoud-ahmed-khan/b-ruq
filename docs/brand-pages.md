@@ -1,6 +1,6 @@
 # Brand pages
 
-A brand page groups one maker inside one category. The address looks like https://b-ruq.com/products/bms/daly.
+A brand page groups one maker inside one category. The address looks like https://www.b-ruq.com/products/bms/daly.
 
 The brands a reader can open are:
 

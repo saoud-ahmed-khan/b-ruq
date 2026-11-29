@@ -1,6 +1,6 @@
 # Guide articles
 
-Each guide is its own page at https://b-ruq.com/blog/ followed by the article name. An article has a title, the date, the topic, and the body. A reader can jump from an article to the related product category or to the load calculator when the topic is sizing.
+Each guide is its own page at https://www.b-ruq.com/blog/ followed by the article name. An article has a title, the date, the topic, and the body. A reader can jump from an article to the related product category or to the load calculator when the topic is sizing.
 
 The articles are:
 

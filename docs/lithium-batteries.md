@@ -1,6 +1,6 @@
 # Lithium batteries
 
-The lithium batteries category is https://b-ruq.com/products/lithium-batteries.
+The lithium batteries category is https://www.b-ruq.com/products/lithium-batteries.
 
 This page is for B-RUQ LiFePO4 packs. A reader sees the brand B-RUQ and the packs in the catalog: 12.8 V 100 Ah and 200 Ah, 25.6 V 100 Ah and 200 Ah, and 51.2 V 100 Ah, 200 Ah, and 280 Ah. Each pack opens its own product page.
 
