@@ -7,7 +7,7 @@ import {
   getCategory,
   getVariantsByBrand,
 } from '../data/catalog'
-import { breadcrumbJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, itemListJsonLd, webPageJsonLd } from '../lib/seo'
 import { productQuoteMessage } from '../lib/whatsapp'
 import { NotFound } from './NotFound'
 
@@ -23,21 +23,55 @@ export function BrandPage() {
   const variants = getVariantsByBrand(brand.id)
   const isBms = category.id === 'bms'
   const bmsName = /bms/i.test(brand.name) ? brand.name : `${brand.name} BMS`
+  const lineName =
+    category.id === 'lithium-batteries'
+      ? 'Lithium Batteries'
+      : category.id === 'solar-panels'
+        ? /solar$/i.test(brand.name)
+          ? 'Panels'
+          : 'Solar Panels'
+        : ''
+  const heading = isBms
+    ? bmsName
+    : category.id === 'solar-systems'
+      ? 'B-RUQ Solar System Setups'
+      : `${brand.name} ${lineName}`.trim()
   const title = isBms
     ? `${bmsName} Karachi | Battery Management System Pakistan | B-RUQ`
-    : `${brand.name} ${category.shortName} Karachi | B-RUQ Pakistan`
-  const description = isBms
-    ? `${bmsName} boards from B-RUQ in Karachi. ${brand.summary} WhatsApp for stock and specs.`
-    : `${brand.name} ${category.name.toLowerCase()} from B-RUQ Karachi. ${brand.summary}`
+    : `${heading} Karachi, Pakistan | B-RUQ`
+  const lead = isBms ? `${bmsName} boards at B-RUQ, Karachi.` : `${heading} at B-RUQ, Karachi.`
+  const close = 'Price on WhatsApp, delivery across Pakistan.'
+  // Search results cut descriptions near 160 characters; drop the closing line before that happens.
+  const full = `${lead} ${brand.summary} ${close}`
+  const description = full.length <= 160 ? full : `${lead} ${brand.summary}`
+  const path = `/products/${category.slug}/${brand.slug}`
 
   return (
     <>
       <Seo
         title={title}
         description={description}
-        path={`/products/${category.slug}/${brand.slug}`}
+        path={path}
         image={brand.image}
+        imageAlt={`${heading} at B-RUQ Karachi`}
         jsonLd={[
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              type: 'CollectionPage',
+              name: title,
+              description,
+              path,
+              image: brand.image,
+            }),
+          },
+          {
+            id: 'ld-list',
+            data: itemListJsonLd(
+              `${heading} range`,
+              variants.map((v) => ({ name: v.name, path: `${path}/${v.slug}` })),
+            ),
+          },
           {
             id: 'ld-breadcrumb',
             data: breadcrumbJsonLd([
@@ -62,14 +96,14 @@ export function BrandPage() {
           ]}
         />
         <h1>
-          {brand.name}{' '}
-          <span className="muted">· {category.shortName}</span>
+          {heading}{' '}
+          <span className="muted">in Karachi</span>
         </h1>
         <p>{brand.summary}</p>
       </div>
 
       <section className="section" aria-labelledby="variants-heading">
-        <h2 id="variants-heading">Variants</h2>
+        <h2 id="variants-heading">{heading} models</h2>
         <div className="product-grid">
           {variants.map((v) => {
             const path = `/products/${category.slug}/${brand.slug}/${v.slug}`
@@ -78,10 +112,11 @@ export function BrandPage() {
                 <Link to={path} className="product-card__media">
                   <img
                     src={v.image}
-                    alt={v.name}
+                    alt={`${v.name} — ${category.name.toLowerCase()}`}
                     width={1200}
                     height={900}
                     loading="lazy"
+                    decoding="async"
                   />
                 </Link>
                 <div className="product-card__body">

@@ -2,7 +2,17 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { blogPosts } from '../data/blog'
-import { breadcrumbJsonLd, itemListJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, itemListJsonLd, webPageJsonLd } from '../lib/seo'
+
+const TITLE = 'BMS, Lithium Battery & Solar Guides for Pakistan | B-RUQ'
+const DESCRIPTION =
+  'Buying guides for Pakistan: choosing a Daly, JBD or JK BMS, lithium vs tubular batteries, 24V vs 48V packs, and sizing solar for load-shedding.'
+
+function formatDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  return `${d} ${months[m - 1]} ${y}`
+}
 
 export function Blog() {
   const ordered = [
@@ -13,10 +23,20 @@ export function Blog() {
   return (
     <>
       <Seo
-        title="Solar & BMS Guides Pakistan | Daly BMS, Lithium, Solar Sizing | B-RUQ"
-        description="Guides for Pakistan buyers: Daly, JBD, and JK BMS boards, lithium and tubular batteries, 24V and 48V packs, and solar sizing for load-shedding."
+        title={TITLE}
+        description={DESCRIPTION}
         path="/blog"
+        image="/images/guides-night-home.webp"
         jsonLd={[
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              type: 'CollectionPage',
+              name: TITLE,
+              description: DESCRIPTION,
+              path: '/blog',
+            }),
+          },
           {
             id: 'ld-breadcrumb',
             data: breadcrumbJsonLd([
@@ -50,11 +70,18 @@ export function Blog() {
         {ordered.map((p) => (
           <article key={p.slug} className="guide-card">
             <Link to={`/blog/${p.slug}`}>
-              <img src={p.image} alt={p.imageAlt} loading="lazy" />
+              <img
+                src={p.image}
+                alt={p.imageAlt}
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+              />
               <p className="guide-card__cat">{p.category}</p>
               <h2>{p.title}</h2>
               <p>{p.excerpt}</p>
-              <time dateTime={p.datePublished}>{p.datePublished}</time>
+              <time dateTime={p.datePublished}>{formatDate(p.datePublished)}</time>
             </Link>
           </article>
         ))}

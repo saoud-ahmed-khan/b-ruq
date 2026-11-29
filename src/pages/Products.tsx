@@ -2,16 +2,29 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { categories } from '../data/catalog'
-import { breadcrumbJsonLd, itemListJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, itemListJsonLd, webPageJsonLd } from '../lib/seo'
+
+const TITLE = 'Lithium Batteries, BMS, Solar Panels & Setups Karachi | B-RUQ'
+const DESCRIPTION =
+  'Shop B-RUQ LiFePO4 batteries, Daly, JBD & JK BMS boards, solar panels and full solar setups. Karachi showroom, WhatsApp quotes, delivery across Pakistan.'
 
 export function Products() {
   return (
     <>
       <Seo
-        title="Products | Lithium Batteries, BMS, Solar Panels & Systems | B-RUQ Karachi"
-        description="Browse B-RUQ LiFePO4 batteries, Daly BMS boards, solar panels, and full solar setups. WhatsApp a quote. Delivery covers all of Pakistan."
+        title={TITLE}
+        description={DESCRIPTION}
         path="/products"
         jsonLd={[
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              type: 'CollectionPage',
+              name: TITLE,
+              description: DESCRIPTION,
+              path: '/products',
+            }),
+          },
           {
             id: 'ld-breadcrumb',
             data: breadcrumbJsonLd([
@@ -38,7 +51,7 @@ export function Products() {
             { name: 'Products' },
           ]}
         />
-        <h1>Products</h1>
+        <h1>Lithium batteries, BMS, solar panels &amp; setups</h1>
         <p>
           Four equal lines for Pakistan solar and backup power. Pick a category
           to browse brands and variants — every detail page includes a WhatsApp
@@ -49,7 +62,7 @@ export function Products() {
         {categories.map((c) => (
           <Link key={c.id} to={`/products/${c.slug}`} className="category-tile">
             <img
-              src={c.id === 'bms' ? '/images/bms-home.png' : c.image}
+              src={c.id === 'bms' ? '/images/bms-home-800.webp' : c.image}
               alt={
                 c.id === 'bms'
                   ? 'Green BMS board with a silver cover on a white stand'
@@ -60,6 +73,7 @@ export function Products() {
               width={c.id === 'bms' ? 1672 : 1200}
               height={c.id === 'bms' ? 941 : 800}
               loading="lazy"
+              decoding="async"
             />
             <div>
               <h2>{c.name}</h2>

@@ -13,6 +13,7 @@ import {
   breadcrumbJsonLd,
   faqJsonLd,
   itemListJsonLd,
+  webPageJsonLd,
 } from '../lib/seo'
 import { generalQuoteMessage } from '../lib/whatsapp'
 import { NotFound } from './NotFound'
@@ -37,6 +38,16 @@ export function CategoryPage() {
           .slice(0, 3)
 
   const jsonLd: { id: string; data: unknown }[] = [
+    {
+      id: 'ld-webpage',
+      data: webPageJsonLd({
+        type: 'CollectionPage',
+        name: category.seoTitle,
+        description: category.seoDescription,
+        path: `/products/${category.slug}`,
+        image: category.id === 'bms' ? '/images/bms-category-hero.webp' : category.image,
+      }),
+    },
     {
       id: 'ld-breadcrumb',
       data: breadcrumbJsonLd([
@@ -69,7 +80,7 @@ export function CategoryPage() {
   })
 
   const heroImage =
-    category.id === 'bms' ? '/images/bms-category-hero.png' : category.image
+    category.id === 'bms' ? '/images/bms-category-hero.webp' : category.image
 
   return (
     <>
@@ -78,6 +89,7 @@ export function CategoryPage() {
         description={category.seoDescription}
         path={`/products/${category.slug}`}
         image={heroImage}
+        imageAlt={`${category.name} from B-RUQ, Karachi`}
         jsonLd={jsonLd}
       />
       <div className="page-hero page-hero--split">
@@ -89,8 +101,8 @@ export function CategoryPage() {
               { name: category.name },
             ]}
           />
-          <h1>{category.name}</h1>
-          <p>{category.headline}</p>
+          <h1>{category.h1}</h1>
+          <p className="lede">{category.headline}</p>
           <p>{category.summary}</p>
           <WhatsAppButton
             message={generalQuoteMessage()}
@@ -109,11 +121,20 @@ export function CategoryPage() {
           width={category.id === 'bms' ? 1672 : 1200}
           height={category.id === 'bms' ? 941 : 800}
           className="page-hero__img"
+          fetchPriority="high"
+          decoding="async"
+          {...(category.id === 'bms'
+            ? {
+                srcSet:
+                  '/images/bms-category-hero-800.webp 800w, /images/bms-category-hero.webp 1600w',
+                sizes: '(min-width: 960px) 50vw, 100vw',
+              }
+            : {})}
         />
       </div>
 
       <section className="section" aria-labelledby="brands-heading">
-        <h2 id="brands-heading">Brands</h2>
+        <h2 id="brands-heading">{category.shortName === 'BMS' ? 'BMS brands' : `${category.name} brands`}</h2>
         {category.id === 'lithium-batteries' ||
         category.id === 'bms' ||
         category.id === 'solar-panels' ||
@@ -144,10 +165,11 @@ export function CategoryPage() {
             >
               <img
                 src={b.image}
-                alt={b.name}
+                alt={`${b.name} ${category.shortName === 'BMS' ? 'BMS' : category.name.toLowerCase()} — B-RUQ Karachi`}
                 width={1200}
                 height={800}
                 loading="lazy"
+                decoding="async"
               />
               <h3>{b.name}</h3>
               <p>{b.summary}</p>

@@ -1,0 +1,17 @@
+{
+  "name": "B-RUQ — Lithium Batteries, BMS & Solar",
+  "short_name": "B-RUQ",
+  "description": "LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and full solar setups. Karachi showroom, delivery across Pakistan.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "lang": "en-PK",
+  "categories": ["shopping", "business"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

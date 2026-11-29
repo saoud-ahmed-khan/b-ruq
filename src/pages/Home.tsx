@@ -6,15 +6,19 @@ import { WhatsAppButton } from '../components/WhatsAppButton'
 import { categories, getFeaturedVariants, getBrandById } from '../data/catalog'
 import { blogPosts } from '../data/blog'
 import { buyerAnswers, homeFaqs } from '../data/faq'
-import { SITE } from '../data/site'
 import {
-  breadcrumbJsonLd,
   faqJsonLd,
   itemListJsonLd,
   localBusinessJsonLd,
+  webPageJsonLd,
+  websiteJsonLd,
 } from '../lib/seo'
 import { revealProps } from '../lib/reveal'
 import { generalQuoteMessage, productQuoteMessage } from '../lib/whatsapp'
+
+const HOME_TITLE = 'Lithium Batteries, Daly BMS & Solar Panels Karachi | B-RUQ Pakistan'
+const HOME_DESCRIPTION =
+  'LiFePO4 lithium batteries, Daly, JBD & JK BMS, solar panels and full solar setups in Karachi. Showroom in Saddar. WhatsApp a quote, delivery across Pakistan.'
 
 const tileNotes: Record<string, string> = {
   'lithium-batteries': '12V, 24V, and 48V LiFePO4 packs.',
@@ -38,12 +42,23 @@ export function Home() {
   return (
     <>
       <Seo
-        title="B-RUQ Karachi | Lithium Batteries, Daly BMS, Solar Panels & Full Setups"
-        description={SITE.description}
+        title={HOME_TITLE}
+        description={HOME_DESCRIPTION}
         path="/"
-        image="/images/hero-ev-solar.png"
+        image="/images/hero-ev-solar.webp"
+        imageAlt="B-RUQ lithium batteries, BMS and solar panels in Karachi"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
+          { id: 'ld-website', data: websiteJsonLd() },
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              name: HOME_TITLE,
+              description: HOME_DESCRIPTION,
+              path: '/',
+              image: '/images/hero-ev-solar.webp',
+            }),
+          },
           {
             id: 'ld-list',
             data: itemListJsonLd(
@@ -53,10 +68,6 @@ export function Home() {
                 path: `/products/${category.slug}`,
               })),
             ),
-          },
-          {
-            id: 'ld-breadcrumb',
-            data: breadcrumbJsonLd([{ name: 'Home', path: '/' }]),
           },
           {
             id: 'ld-faq',
@@ -71,29 +82,33 @@ export function Home() {
       <section className="hero home-slide" aria-labelledby="hero-heading">
         <div className="hero__media">
           <img
-            src="/images/hero-ev-solar.png"
-            alt="Electric scooters, an electric car, solar panels, and a battery cabinet"
+            src="/images/hero-ev-solar.webp"
+            srcSet="/images/hero-ev-solar-800.webp 800w, /images/hero-ev-solar.webp 1600w"
+            sizes="100vw"
+            alt="Electric scooters, an electric car, rooftop solar panels and a lithium battery cabinet"
             className="hero__bg"
             width={1717}
             height={916}
             fetchPriority="high"
+            decoding="async"
           />
           <div className="hero__veil" aria-hidden="true" />
         </div>
         <div className="hero__content">
           <img
-            src="/images/b-ruq-logo-hero.png"
-            alt="B-RUQ"
+            src="/images/b-ruq-logo-hero.webp"
+            alt="B-RUQ lithium batteries logo"
             className="hero__logo"
             width={280}
-            height={160}
+            height={184}
           />
           <h1 id="hero-heading" className="hero__title">
-            Power for Pakistan — batteries, BMS, panels &amp; full solar setups
+            Lithium batteries, BMS &amp; solar panels in Karachi
           </h1>
           <p className="hero__lede">
-            Lithium batteries, BMS, solar panels, and full kits. Quotes and
-            delivery across Pakistan.
+            LiFePO4 packs, Daly, JBD and JK BMS boards, solar panels, and full
+            solar setups. Showroom in Saddar, Karachi. Quotes and delivery
+            across Pakistan.
           </p>
           <div className="hero__ctas">
             <Link to="/products" className="btn btn--gold">
@@ -109,7 +124,7 @@ export function Home() {
           <header className="section-head" {...revealProps()}>
             <div>
               <p className="eyebrow">Product lines</p>
-              <h2 id="cat-heading">Shop the range</h2>
+              <h2 id="cat-heading">Shop lithium, BMS &amp; solar</h2>
               <p className="section-head__note">
                 Batteries, BMS boards, panels, and complete solar kits.
               </p>
@@ -128,7 +143,7 @@ export function Home() {
                 {...revealProps(index)}
               >
                 <img
-                  src={c.id === 'bms' ? '/images/bms-home.png' : c.image}
+                  src={c.id === 'bms' ? '/images/bms-home-800.webp' : c.image}
                   alt={
                     c.id === 'bms'
                       ? 'Green BMS board with a silver cover on a white stand'
@@ -139,6 +154,7 @@ export function Home() {
                   width={c.id === 'bms' ? 1672 : 1200}
                   height={c.id === 'bms' ? 941 : 800}
                   loading="lazy"
+                  decoding="async"
                 />
                 <div>
                   <h3>{c.name}</h3>
@@ -160,17 +176,21 @@ export function Home() {
       <section className="home-band home-band--photo" aria-labelledby="bms-discover">
         <img
           className="home-band__bg"
-          src="/images/bms-board-banner.png"
+          src="/images/bms-board-banner.webp"
+          srcSet="/images/bms-board-banner-800.webp 800w, /images/bms-board-banner.webp 1600w"
+          sizes="100vw"
           alt=""
           width={2048}
           height={768}
+          loading="lazy"
+          decoding="async"
         />
         <div className="home-band__veil" aria-hidden="true" />
         <div className="home-band__inner">
           <header className="section-head" {...revealProps()}>
             <div>
               <p className="eyebrow">BMS</p>
-              <h2 id="bms-discover">Pick the right board</h2>
+              <h2 id="bms-discover">Pick the right BMS board</h2>
               <p className="section-head__note">
                 Daly YH, YK, and YM, plus JBD and JK.
               </p>
@@ -197,7 +217,7 @@ export function Home() {
           <header className="section-head" {...revealProps()}>
             <div>
               <p className="eyebrow">Featured</p>
-              <h2 id="featured-heading">Packs people ask for</h2>
+              <h2 id="featured-heading">Popular lithium battery packs</h2>
               <p className="section-head__note">
                 A few lithium lines we quote most often.
               </p>
@@ -214,10 +234,11 @@ export function Home() {
                 <Link to={path} className="product-card__media">
                   <img
                     src={v.image}
-                    alt={v.name}
+                    alt={`${v.name} — ${brand.name} ${cat.shortName.toLowerCase()} in Karachi`}
                     width={1200}
                     height={900}
                     loading="lazy"
+                    decoding="async"
                   />
                 </Link>
                 <div className="product-card__body">
@@ -247,17 +268,21 @@ export function Home() {
       <section className="home-band home-band--photo" aria-labelledby="guides-heading">
         <img
           className="home-band__bg"
-          src="/images/guides-night-home.png"
+          src="/images/guides-night-home.webp"
+          srcSet="/images/guides-night-home-800.webp 800w, /images/guides-night-home.webp 1600w"
+          sizes="100vw"
           alt=""
           width={1672}
           height={941}
+          loading="lazy"
+          decoding="async"
         />
         <div className="home-band__veil" aria-hidden="true" />
         <div className="home-band__inner">
           <header className="section-head" {...revealProps()}>
             <div>
               <p className="eyebrow">Guides</p>
-              <h2 id="guides-heading">Read before you buy</h2>
+              <h2 id="guides-heading">BMS, lithium &amp; solar buying guides</h2>
             </div>
           </header>
           <div className="guide-grid">
@@ -301,7 +326,7 @@ export function Home() {
           <header className="section-head" {...revealProps()}>
             <div>
               <p className="eyebrow">Answers</p>
-              <h2 id="answers-heading">Questions buyers ask</h2>
+              <h2 id="answers-heading">Questions buyers in Pakistan ask</h2>
             </div>
           </header>
           <div className="answer-list">
@@ -315,6 +340,7 @@ export function Home() {
                     width={1200}
                     height={800}
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : null}
                 <h3>{item.question}</h3>

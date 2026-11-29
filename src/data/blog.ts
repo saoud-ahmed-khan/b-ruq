@@ -45,7 +45,7 @@ export const blogPosts: BlogPost[] = [
     seoTitle: 'How to Choose a BMS for LiFePO4 in Pakistan | Daly JBD JK | B-RUQ',
     seoDescription:
       'Pick a BMS for 12V, 24V, or 48V LiFePO4 in Pakistan. Match the series count and the continuous current, then choose Daly, JBD, or JK.',
-    image: '/images/bms-home.png',
+    image: '/images/bms-home.webp',
     imageAlt: 'Green BMS board with a silver cover on a white stand',
     sections: [
       {
@@ -333,7 +333,7 @@ export const blogPosts: BlogPost[] = [
     focusKeyword: 'size solar system from appliance loads Pakistan',
     seoTitle: 'Size a Solar System from Appliance Loads in Pakistan | B-RUQ',
     seoDescription:
-      'List each appliance, its watts, and its hours. Daytime use runs from the solar plates. The lithium battery covers the night. Pair the bank with a BMS. This is only an idea, not a final design.',
+      'List each appliance, its watts and hours. Daytime use runs from the solar plates, the lithium battery covers the night, and a BMS protects the bank.',
     image: '/images/products/solar-roof.jpg',
     imageAlt: 'Rooftop solar panels on a residential building',
     sections: [
