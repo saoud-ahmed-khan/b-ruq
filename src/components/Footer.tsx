@@ -46,7 +46,7 @@ export function Footer() {
               </li>
             ))}
             <li>
-              <Link to="/load-calculator">Load calculator</Link>
+              <Link to="/load-calculator" className="header-wa">Load calculator</Link>
             </li>
             <li>
               <Link to="/blog">All guides</Link>
@@ -56,6 +56,19 @@ export function Footer() {
 
         <div>
           <h2 className="footer-heading">Contact</h2>
+          <address className="footer-address">
+            {SITE.address.street}
+            <br />
+            {SITE.address.city}, {SITE.address.country}
+            <br />
+            WhatsApp: {SITE.whatsappDisplay}
+            {SITE.phones.map((phone) => (
+              <span key={phone}>
+                <br />
+                Phone: <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+              </span>
+            ))}
+          </address>
           <p className="footer-hours">{SITE.hours}</p>
           <WhatsAppButton message={generalQuoteMessage()} label="WhatsApp us" />
         </div>

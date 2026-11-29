@@ -1,4 +1,5 @@
 import { SITE } from '../data/site'
+import { absoluteUrl } from './seo'
 
 export function buildWhatsAppUrl(message: string): string {
   const digits = SITE.whatsappNumber.replace(/\D/g, '')
@@ -6,30 +7,15 @@ export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${digits}?text=${text}`
 }
 
-export function productQuoteMessage(parts: {
-  category?: string
-  brand?: string
-  product?: string
-  sku?: string
-}): string {
-  const lines = [
-    `Assalam o Alaikum B-RUQ,`,
-    `I want a quote from Karachi / Pakistan.`,
-    parts.category ? `Category: ${parts.category}` : null,
-    parts.brand ? `Brand: ${parts.brand}` : null,
-    parts.product ? `Product: ${parts.product}` : null,
-    parts.sku ? `SKU: ${parts.sku}` : null,
-    `Please share availability and pricing on WhatsApp.`,
-  ]
-  return lines.filter(Boolean).join('\n')
+export function productQuoteMessage(parts: { product: string; path: string }): string {
+  return [
+    'Assalamo Alikum',
+    '',
+    `I would like a quote for ${parts.product}.`,
+    absoluteUrl(parts.path),
+  ].join('\n')
 }
 
-export function generalQuoteMessage(topic?: string): string {
-  return [
-    `Assalam o Alaikum B-RUQ,`,
-    topic
-      ? `I am interested in: ${topic}.`
-      : `I am interested in your lithium batteries, BMS, solar panels, or full solar setups.`,
-    `Please share availability and pricing on WhatsApp.`,
-  ].join('\n')
+export function generalQuoteMessage(): string {
+  return ['Assalamo Alikum', '', 'I would like a quote from B-RUQ.'].join('\n')
 }

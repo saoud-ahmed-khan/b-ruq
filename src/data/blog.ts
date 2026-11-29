@@ -45,8 +45,8 @@ export const blogPosts: BlogPost[] = [
     seoTitle: 'How to Choose a BMS for LiFePO4 in Pakistan | Daly JBD JK | B-RUQ',
     seoDescription:
       'Pick a BMS for 12V, 24V, or 48V LiFePO4 in Pakistan. Match the series count and the continuous current, then choose Daly, JBD, or JK.',
-    image: '/images/products/bms-board.jpg',
-    imageAlt: 'Circuit board representing a lithium battery management system BMS',
+    image: '/images/bms-home.png',
+    imageAlt: 'Green BMS board with a silver cover on a white stand',
     sections: [
       {
         heading: 'What people actually ask',
@@ -103,8 +103,8 @@ export const blogPosts: BlogPost[] = [
     seoTitle: 'Daly YH YK YM BMS Explained | 60A 100A 200A Karachi | B-RUQ',
     seoDescription:
       'Understand Daly YH 4–8S 60A, YK 100A, and YM 200A BMS lines sold in Karachi, plus Daly LCD displays. Practical sizing tips from B-RUQ’s core BMS catalog.',
-    image: '/images/products/bms-board.jpg',
-    imageAlt: 'Electronic BMS board used for lithium battery pack protection',
+    image: '/images/products/daly-bms.jpg',
+    imageAlt: 'Red Daly smart BMS with a Bluetooth module',
     sections: [
       {
         heading: 'Why Daly naming matters on a quote',

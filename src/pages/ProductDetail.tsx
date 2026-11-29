@@ -110,10 +110,8 @@ export function ProductDetail() {
           <p className="sku">SKU: {variant.sku}</p>
           <WhatsAppButton
             message={productQuoteMessage({
-              category: category.name,
-              brand: brand.name,
               product: variant.name,
-              sku: variant.sku,
+              path,
             })}
             label="Request quote"
           />

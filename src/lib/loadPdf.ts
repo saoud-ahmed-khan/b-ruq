@@ -1,5 +1,6 @@
 import { jsPDF } from 'jspdf'
-import { PANEL_WATTS, bmsLine, round1, type LoadIdea } from './loadEstimate'
+import { SITE } from '../data/site'
+import { PANEL_WATTS, batteryLine, bmsLine, inverterLine, plateUseLine, round1, type LoadIdea } from './loadEstimate'
 
 async function logoDataUrl(): Promise<string | null> {
   try {
@@ -70,24 +71,11 @@ function quantityLabel(count: number): string {
   return Math.round(count).toLocaleString('en-US')
 }
 
-function kwpLabel(plateCount: number): string {
-  const kwp = (plateCount * PANEL_WATTS) / 1000
-  return kwp.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-}
-
 function solarLines(idea: LoadIdea): [string, string] {
   return [
     `${quantityLabel(idea.plateCount)} x ${PANEL_WATTS} W`,
-    `Total stated PV capacity: ${kwpLabel(idea.plateCount)} kWp`,
+    plateUseLine(idea.plateCount),
   ]
-}
-
-function batteryRecommendation(idea: LoadIdea): string {
-  if (!idea.pack || idea.packCount < 1) {
-    return `${round1(idea.ahNeeded)} Ah at ${idea.voltage} V`
-  }
-  const noun = idea.packCount === 1 ? 'battery pack' : 'battery packs'
-  return `${quantityLabel(idea.packCount)} x B-RUQ ${idea.pack.voltage} V, ${idea.pack.ah} Ah LiFePO4 ${noun}`
 }
 
 const NOTE_TITLE = 'DESIGN VALIDATION REQUIRED'
@@ -122,7 +110,7 @@ export function drawLoadQuote(doc: jsPDF, idea: LoadIdea, logo: string | null) {
   const contentW = pageW - margin * 2
   const headerH = 29.4
   const goldH = 1.45
-  const footerH = 30.9
+  const footerH = 40
   const footerTop = pageH - footerH
 
   fill(doc, WHITE)
@@ -130,12 +118,13 @@ export function drawLoadQuote(doc: jsPDF, idea: LoadIdea, logo: string | null) {
 
   drawHeader(doc, pageW, headerH, goldH, margin, contentW, logo)
 
-  const inputWidths = splitWidths(contentW, [40, 18, 24, 18])
+  const inputWidths = splitWidths(contentW, [32, 14, 18, 18, 18])
   const inputCols: Column[] = [
     { label: 'APPLIANCE', width: inputWidths[0], align: 'left' },
-    { label: 'QUANTITY', width: inputWidths[1], align: 'center' },
-    { label: 'RATED POWER / UNIT', width: inputWidths[2], align: 'center' },
-    { label: 'HOURS / DAY', width: inputWidths[3], align: 'center' },
+    { label: 'QTY', width: inputWidths[1], align: 'center' },
+    { label: 'WATTS', width: inputWidths[2], align: 'center' },
+    { label: 'DAY H', width: inputWidths[3], align: 'center' },
+    { label: 'NIGHT H', width: inputWidths[4], align: 'center' },
   ]
   const resultWidths = splitWidths(contentW, [36, 64])
   const resultCols: Column[] = [
@@ -143,20 +132,22 @@ export function drawLoadQuote(doc: jsPDF, idea: LoadIdea, logo: string | null) {
     { label: 'PRELIMINARY RECOMMENDATION', width: resultWidths[1], align: 'left' },
   ]
 
-  const valueAlign: Column['align'][] = ['left', 'right', 'right', 'right']
+  const valueAlign: Column['align'][] = ['left', 'center', 'center', 'center', 'center']
   const inputRows = idea.lines.map((line) => [
     pdfText(line.label),
-    quantityLabel(line.count),
+    quantityLabel(line.qty),
     wattsLabel(line.watts),
-    hoursLabel(line.hours),
+    hoursLabel(line.dayHours),
+    hoursLabel(line.nightHours),
   ])
-  const [panelMain, panelSub] = solarLines(idea)
-  const batteryText = pdfText(batteryRecommendation(idea))
+  const [panelMain, panelNote] = solarLines(idea)
+  const batteryText = pdfText(batteryLine(idea))
+  const inverterText = pdfText(inverterLine(idea))
   const bmsText = pdfText(bmsLine(idea))
 
   const chrome = 108
   const noteH = 26
-  const equipChrome = 8.6 + 13.2 + 9.6 * 2
+  const equipChrome = 8.6 + 13.2 + 9.6 * 3
   let rowH = 9.8
   const available = footerTop - (headerH + goldH) - chrome - noteH - equipChrome - 8
   if (inputRows.length * rowH > available) {
@@ -206,7 +197,7 @@ export function drawLoadQuote(doc: jsPDF, idea: LoadIdea, logo: string | null) {
     '02 Recommended equipment',
     EQUIP_INTRO,
   )
-  y = drawEquipment(doc, margin, y, resultCols, panelMain, panelSub, batteryText, bmsText)
+  y = drawEquipment(doc, margin, y, resultCols, panelMain, panelNote, batteryText, inverterText, bmsText)
   y += 6.5
   drawNote(doc, margin, y, contentW, Math.min(28, footerTop - y - 4))
   drawFooter(doc, pageW, footerTop, footerH, margin, contentW)
@@ -366,8 +357,9 @@ function drawEquipment(
   y: number,
   cols: Column[],
   panelMain: string,
-  panelSub: string,
+  panelNote: string,
   battery: string,
+  inverter: string,
   bms: string,
 ): number {
   const tableW = cols[0].width + cols[1].width
@@ -378,6 +370,7 @@ function drawEquipment(
   const rows = [
     { label: 'Solar panels', height: solarH },
     { label: 'Battery storage', height: rowH },
+    { label: 'Inverter', height: rowH },
     { label: 'Battery management', height: rowH },
   ]
 
@@ -401,16 +394,16 @@ function drawEquipment(
     if (index === 0) {
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(9.5)
-      doc.text(panelMain, valueX, top + 5.2)
+      doc.text(panelMain, valueX, top + 5)
       doc.setFont('helvetica', 'normal')
-      doc.setFontSize(8)
+      doc.setFontSize(7.4)
       ink(doc, MUTED)
-      doc.text(panelSub, valueX, top + 9.4)
+      doc.text(panelNote, valueX, top + 9.2)
       ink(doc, INK)
     } else {
       doc.setFont('helvetica', 'bold')
       doc.setFontSize(9.5)
-      const text = index === 1 ? battery : bms
+      const text = index === 1 ? battery : index === 2 ? inverter : bms
       doc.text(text, valueX, top + row.height * 0.62)
     }
     top += row.height
@@ -454,7 +447,7 @@ function drawFooter(doc: jsPDF, pageW: number, top: number, height: number, marg
 
   const left = margin
   const right = margin + contentW * 0.5
-  let y = top + 8
+  let y = top + 6.4
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8)
   ink(doc, GOLD)
@@ -463,24 +456,32 @@ function drawFooter(doc: jsPDF, pageW: number, top: number, height: number, marg
   doc.text('CONTACT & BUSINESS HOURS', right, y)
   doc.setCharSpace(0)
 
-  y += 5.2
+  y += 4.6
   doc.setFont('helvetica', 'normal')
   doc.setFontSize(8)
   ink(doc, WHITE)
   doc.text('M-18, 1st Floor, Odean Center,', left, y)
   doc.setFont('helvetica', 'bold')
-  doc.text('WhatsApp:', right, y)
-  doc.setFont('helvetica', 'normal')
-  doc.text('+92 334 0394150', right + 20.5, y)
-
-  y += 4.2
-  doc.text('Regal Chowk, Saddar, Karachi, Pakistan', left, y)
-  doc.setFont('helvetica', 'bold')
   doc.text('Hours:', right, y)
   doc.setFont('helvetica', 'normal')
   doc.text('Mon-Sat, 11:00-21:00 PKT', right + 14.5, y)
 
-  y += 7
+  y += 3.8
+  doc.text('Regal Chowk, Saddar, Karachi, Pakistan', left, y)
+  y += 3.8
+  doc.setFont('helvetica', 'bold')
+  doc.text('WhatsApp:', left, y)
+  doc.setFont('helvetica', 'normal')
+  doc.text(SITE.whatsappDisplay, left + 20.5, y)
+  SITE.phones.forEach((phone) => {
+    y += 3.8
+    doc.setFont('helvetica', 'bold')
+    doc.text('Phone:', left, y)
+    doc.setFont('helvetica', 'normal')
+    doc.text(phone, left + 14.5, y)
+  })
+
+  y += 5
   ink(doc, SILVER)
   doc.text('Quotes and delivery across Pakistan.', right, y)
   doc.setFont('helvetica', 'bold')

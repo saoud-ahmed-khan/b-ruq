@@ -148,6 +148,12 @@ export function Home() {
               </Link>
             ))}
           </div>
+          <p className="section__more" {...revealProps(4)}>
+            Sizing a full setup?
+          </p>
+          <Link to="/load-calculator" className="header-wa">
+            Load calculator
+          </Link>
         </div>
       </section>
 
@@ -224,10 +230,8 @@ export function Home() {
                   <p>{v.shortDescription}</p>
                   <WhatsAppButton
                     message={productQuoteMessage({
-                      category: cat.name,
-                      brand: brand.name,
                       product: v.name,
-                      sku: v.sku,
+                      path,
                     })}
                     label="Request quote"
                     variant="ghost"

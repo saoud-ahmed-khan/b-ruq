@@ -2,7 +2,7 @@
 
 Request quote is how a reader asks for a price. The site does not sell through a cart.
 
-The button opens WhatsApp to +92 334 0394150. The message is filled in before the chat opens.
+The button opens WhatsApp to +92 312 2161575. The message is filled in before the chat opens.
 
 - From the header, footer, or the corner button, the message is a general interest in lithium batteries, BMS, solar panels, or a full setup, plus a note that the reader can visit or needs delivery in Pakistan.
 - From a product page, the message names that product.
