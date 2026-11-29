@@ -7,7 +7,7 @@ import {
   getCategory,
   getBrandsByCategory,
 } from '../data/catalog'
-import { bmsFaqs, lithiumFaqs, systemFaqs } from '../data/faq'
+import { bmsFaqs, lithiumFaqs, panelFaqs, systemFaqs } from '../data/faq'
 import { blogPosts } from '../data/blog'
 import {
   breadcrumbJsonLd,
@@ -64,7 +64,9 @@ export function CategoryPage() {
         ? lithiumFaqs
         : category.id === 'solar-systems'
           ? systemFaqs
-          : []
+          : category.id === 'solar-panels'
+            ? panelFaqs
+            : []
   if (categoryFaqs.length) {
     jsonLd.push({ id: 'ld-faq', data: faqJsonLd(categoryFaqs) })
   }
@@ -133,6 +135,21 @@ export function CategoryPage() {
         />
       </div>
 
+      <section className="section prose" aria-labelledby="about-heading">
+        <h2 id="about-heading">
+          {category.id === 'bms'
+            ? 'What a battery management system does'
+            : category.id === 'lithium-batteries'
+              ? 'Why a LiFePO4 lithium battery?'
+              : category.id === 'solar-panels'
+                ? 'About solar panels'
+                : 'What a full solar system includes'}
+        </h2>
+        {category.intro.map((paragraph) => (
+          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+        ))}
+      </section>
+
       <section className="section" aria-labelledby="brands-heading">
         <h2 id="brands-heading">{category.shortName === 'BMS' ? 'BMS brands' : `${category.name} brands`}</h2>
         {category.id === 'lithium-batteries' ||
@@ -199,8 +216,10 @@ export function CategoryPage() {
               category.id === 'bms'
                 ? 'BMS questions'
                 : category.id === 'lithium-batteries'
-                  ? 'Lithium questions'
-                  : 'Setup questions'
+                  ? 'Lithium battery questions'
+                  : category.id === 'solar-panels'
+                    ? 'Solar panel questions'
+                    : 'Solar system questions'
             }
             faqs={categoryFaqs}
             open

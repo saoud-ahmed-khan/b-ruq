@@ -46,6 +46,11 @@ export interface ProductCategory {
   shortName: string
   /** Visible page heading, phrased the way buyers search. */
   h1: string
+  /**
+   * Plain-language explainer under the heading. Uses the full names and the
+   * everyday words buyers type (battery management system, solar plates, ...).
+   */
+  intro: string[]
   headline: string
   summary: string
   image: string
@@ -65,6 +70,10 @@ export const categories: ProductCategory[] = [
     name: 'Lithium Batteries',
     shortName: 'Batteries',
     h1: 'LiFePO4 lithium batteries in Karachi',
+    intro: [
+      'A lithium battery for solar or UPS backup in Pakistan is almost always LiFePO4 (lithium iron phosphate). It lasts far more charge cycles than a lead-acid or tubular battery, can be used deeper each night, and handles Karachi heat better.',
+      'B-RUQ lithium batteries come in 12V (12.8V), 24V (25.6V) and 48V (51.2V) sizes, from 100Ah to 280Ah. Each lithium battery pack needs a matching BMS (battery management system), and we quote the two together. EV bike and electric car battery packs are quoted on WhatsApp.',
+    ],
     headline: 'B-RUQ LiFePO4 for Karachi homes & businesses',
     summary:
       'Own-brand B-RUQ LiFePO4 packs — 12V, 24V, and 48V/51.2V — for UPS, residential hybrid, and commercial storage across Pakistan.',
@@ -78,21 +87,29 @@ export const categories: ProductCategory[] = [
     slug: 'bms',
     name: 'Battery Management Systems',
     shortName: 'BMS',
-    h1: 'BMS boards in Karachi — Daly, JBD & JK',
+    h1: 'BMS (battery management system) boards in Karachi',
+    intro: [
+      'A BMS, or battery management system, is the protection board inside a lithium battery pack. It watches every cell, stops over-charge, over-discharge, over-current and short circuits, and balances the cells so the pack lasts longer. People also call it a battery protection board, PCM or smart BMS.',
+      'B-RUQ stocks Daly smart BMS boards (YH 60A, YK 100A, YM 200A for 4S to 8S packs) and Daly LCD displays, and quotes JBD, JK active-balance and Seplos-style 16S rack battery management systems for 48V / 51.2V home banks.',
+    ],
     headline: 'Daly YH · YK · YM and Chinese BMS boards',
     summary:
       'Daly smart BMS (4–8S 60A / 100A / 200A) and LCD displays, plus JBD, JK, and Seplos-style options for pack builders in Karachi and Pakistan.',
     image: '/images/products/bms-board.jpg',
-    seoTitle: 'Daly BMS Karachi | YH YK YM, JBD & JK BMS Pakistan | B-RUQ',
+    seoTitle: 'BMS Battery Management System Karachi | Daly, JBD, JK | B-RUQ',
     seoDescription:
-      'Daly YH 4–8S 60A, YK 100A, and YM 200A BMS plus LCD displays. JBD, JK, and 16S rack boards quoted for 51.2V packs. WhatsApp quotes across Pakistan.',
+      'BMS (battery management system) boards in Karachi: Daly YH 60A, YK 100A, YM 200A, plus JBD, JK and 16S rack BMS. WhatsApp quotes across Pakistan.',
   },
   {
     id: 'solar-panels',
     slug: 'solar-panels',
     name: 'Solar Panels',
     shortName: 'Panels',
-    h1: 'Solar panels in Karachi',
+    h1: 'Solar panels (solar plates) in Karachi',
+    intro: [
+      'Solar panels, often called solar plates in Pakistan, turn sunlight into electricity for your home, shop or factory. Most rooftop installs here now use mono PERC or N-type panels between 550W and 670W per plate.',
+      'B-RUQ quotes LONGi, JA Solar, JinkoSolar and Canadian Solar panels, single plates or full rooftop sets. Tell us your load or roof size and we work out how many solar panels you need.',
+    ],
     headline: 'Mono PERC & N-type panels for Pakistan roofs',
     summary:
       'Residential and commercial module wattages common in the Pakistan market — quote by brand, wattage, and install scope.',
@@ -106,7 +123,11 @@ export const categories: ProductCategory[] = [
     slug: 'solar-systems',
     name: 'Full Solar Setups',
     shortName: 'Systems',
-    h1: 'Solar system setups with lithium storage',
+    h1: 'Solar system setups with lithium battery storage',
+    intro: [
+      'A complete solar system for a Pakistani home or business has four parts: solar panels, a hybrid inverter, a lithium battery bank and a BMS. Daytime loads run from the panels and the battery covers the night and load-shedding.',
+      'B-RUQ quotes full solar installations from 3kW to 10kW and custom sizes. Use the load calculator to estimate your system, then WhatsApp us for a quote with delivery across Pakistan.',
+    ],
     headline: 'Packaged solar kits with lithium storage',
     summary:
       '3kW, 5kW, 10kW-style residential and commercial setups combining panels, inverter, B-RUQ lithium, and BMS — sized for Pakistan loads.',

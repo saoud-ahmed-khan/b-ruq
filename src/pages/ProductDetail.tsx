@@ -44,7 +44,9 @@ export function ProductDetail() {
   const title = /^B-RUQ\b/.test(named)
     ? `${named} in Karachi, Pakistan`
     : `${named} Karachi, Pakistan | B-RUQ`
-  const description = `${variant.shortDescription} ${isBms ? bmsName : brand.name} from B-RUQ, Saddar, Karachi. Ask the price on WhatsApp — delivery across Pakistan.`
+  const description = isBms
+    ? `${variant.shortDescription} ${bmsName} battery management system from B-RUQ Karachi. Price on WhatsApp, delivery across Pakistan.`
+    : `${variant.shortDescription} ${brand.name} from B-RUQ, Saddar, Karachi. Ask the price on WhatsApp — delivery across Pakistan.`
   const imageAlt = `${variant.name} — ${category.name.toLowerCase()} at B-RUQ Karachi`
   const siblings = getVariantsByBrand(brand.id).filter((v) => v.id !== variant.id)
 
