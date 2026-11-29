@@ -55,12 +55,14 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <WhatsAppButton
-            message={generalQuoteMessage()}
-            label="Request quote"
-            className="header-wa"
-            showIcon={false}
-          />
+          <div className="header-actions">
+            <WhatsAppButton
+              message={generalQuoteMessage()}
+              label="Request quote"
+              className="header-wa"
+              showIcon={false}
+            />
+          </div>
         </nav>
 
         <div className="header-tools">

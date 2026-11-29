@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { blogPosts } from '../data/blog'
-import { breadcrumbJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, itemListJsonLd } from '../lib/seo'
 
 export function Blog() {
   const ordered = [
@@ -14,7 +14,7 @@ export function Blog() {
     <>
       <Seo
         title="Solar & BMS Guides Pakistan | Daly BMS, Lithium, Solar Sizing | B-RUQ"
-        description="Practical guides for Pakistan buyers: how to choose a Daly or Chinese BMS, lithium vs tubular, 24V vs 48V, and solar load-shedding sizing — with source links."
+        description="Guides for Pakistan buyers: Daly, JBD, and JK BMS boards, lithium and tubular batteries, 24V and 48V packs, and solar sizing for load-shedding."
         path="/blog"
         jsonLd={[
           {
@@ -23,6 +23,16 @@ export function Blog() {
               { name: 'Home', path: '/' },
               { name: 'Guides', path: '/blog' },
             ]),
+          },
+          {
+            id: 'ld-list',
+            data: itemListJsonLd(
+              'B-RUQ guides',
+              ordered.map((post) => ({
+                name: post.title,
+                path: `/blog/${post.slug}`,
+              })),
+            ),
           },
         ]}
       />
@@ -34,11 +44,7 @@ export function Blog() {
           ]}
         />
         <h1>Guides for Pakistan solar &amp; BMS buyers</h1>
-        <p>
-          Written from real public forum questions. BMS topics are featured for
-          search discovery; lithium, panels, and full setups are covered as
-          equal product lines. Every article lists source links.
-        </p>
+        <p>Guides on BMS boards, lithium packs, and solar setups for Pakistan.</p>
       </div>
       <div className="section guide-grid guide-grid--list">
         {ordered.map((p) => (

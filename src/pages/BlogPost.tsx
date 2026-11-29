@@ -4,7 +4,6 @@ import { Breadcrumbs } from '../components/Breadcrumbs'
 import { FaqBlock } from '../components/FaqBlock'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { getPost, blogPosts } from '../data/blog'
-import { SITE } from '../data/site'
 import {
   articleJsonLd,
   breadcrumbJsonLd,
@@ -88,6 +87,8 @@ export function BlogPostPage() {
             src={post.image}
             alt={post.imageAlt}
             className="article__hero-img"
+            width={1200}
+            height={800}
           />
         </header>
 
@@ -101,47 +102,49 @@ export function BlogPostPage() {
             </section>
           ))}
 
-          <section aria-labelledby="sources-heading">
-            <h2 id="sources-heading">Sources</h2>
-            <p>
-              Facts and forum questions in this article come from the public
-              links below. We do not invent citations.
-            </p>
-            <ol className="source-list">
-              {post.sources.map((s) => (
-                <li key={s.url}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer">
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </section>
-
           {post.faq?.length ? <FaqBlock faqs={post.faq} /> : null}
 
           <div className="article__cta">
-            <h2>Visit the store or WhatsApp a quote</h2>
-            <p>
-              The showroom is in Saddar, Karachi. Open {SITE.hours}. Quotes and
-              delivery cover all of Pakistan.
-            </p>
+            <h2>WhatsApp a quote</h2>
+            <p>Quotes and delivery cover all of Pakistan.</p>
             <WhatsAppButton
               message={generalQuoteMessage(post.focusKeyword)}
             />
-            {post.category === 'BMS' ? (
-              <p>
-                <Link to="/products/bms" className="text-link">
-                  Browse BMS catalog
+            <p>
+              {post.category === 'BMS' ? (
+                <>
+                  <Link to="/products/bms/daly" className="text-link">
+                    Daly BMS boards
+                  </Link>
+                  {' · '}
+                  <Link to="/products/bms" className="text-link">
+                    All BMS
+                  </Link>
+                </>
+              ) : post.category === 'Lithium' ? (
+                <Link to="/products/lithium-batteries" className="text-link">
+                  LiFePO4 batteries
                 </Link>
-              </p>
-            ) : (
-              <p>
+              ) : post.category === 'Solar' ? (
+                <Link to="/products/solar-panels" className="text-link">
+                  Solar panels
+                </Link>
+              ) : post.category === 'Systems' ? (
+                <>
+                  <Link to="/load-calculator" className="text-link">
+                    Load calculator
+                  </Link>
+                  {' · '}
+                  <Link to="/products/solar-systems" className="text-link">
+                    Full solar setups
+                  </Link>
+                </>
+              ) : (
                 <Link to="/products" className="text-link">
                   Browse all products
                 </Link>
-              </p>
-            )}
+              )}
+            </p>
           </div>
 
           {related.length > 0 ? (

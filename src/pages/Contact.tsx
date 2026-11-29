@@ -32,8 +32,8 @@ export function Contact() {
         />
         <h1>Contact</h1>
         <p>
-          Visit the Saddar showroom or WhatsApp a quote. Open {SITE.hours}.
-          Quotes and delivery cover all of Pakistan.
+          WhatsApp a quote. Open {SITE.hours}. Quotes and delivery cover all of
+          Pakistan.
         </p>
       </div>
       <div className="section contact-grid">

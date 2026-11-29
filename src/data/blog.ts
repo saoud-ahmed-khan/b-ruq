@@ -1,6 +1,5 @@
 /**
- * Blog / guides — written from real public forum questions.
- * Every post lists visible source URLs; do not invent citations.
+ * Buyer guides. Do not invent citations. Sources stay empty unless a real page is named in the article.
  */
 
 export interface BlogSource {
@@ -37,7 +36,7 @@ export const blogPosts: BlogPost[] = [
     slug: 'how-to-choose-bms-lifepo4-pakistan',
     title: 'How to Choose a BMS for LiFePO4 Packs in Pakistan',
     excerpt:
-      'Series count, continuous amps, balancing, and why Daly / JBD / JK show up in every pack-builder conversation — answered from real forum threads.',
+      'Match the series count and the continuous current before you pick Daly, JBD, or JK.',
     datePublished: '2026-11-20',
     dateModified: '2026-11-28',
     author: 'B-RUQ Team',
@@ -45,14 +44,14 @@ export const blogPosts: BlogPost[] = [
     focusKeyword: 'BMS LiFePO4 Pakistan',
     seoTitle: 'How to Choose a BMS for LiFePO4 in Pakistan | Daly JBD JK | B-RUQ',
     seoDescription:
-      'Pick the right battery management system for 12V/24V/48V LiFePO4 in Karachi: series (4S–16S), current rating, and Daly vs JBD vs JK trade-offs with sourced forum discussion.',
-    image: '/images/products/circuit-board.jpg',
+      'Pick a BMS for 12V, 24V, or 48V LiFePO4 in Pakistan. Match the series count and the continuous current, then choose Daly, JBD, or JK.',
+    image: '/images/products/bms-board.jpg',
     imageAlt: 'Circuit board representing a lithium battery management system BMS',
     sections: [
       {
         heading: 'What people actually ask',
         paragraphs: [
-          'On pack-builder forums, the first BMS question is almost never “which logo looks nicest.” It is: which board for my series count and continuous current — and which Chinese brand (Daly, JBD, JK, and others) people trust after real installs.',
+          'The first BMS question is which board matches the series count and the continuous current. Daly, JBD, and JK are the brands we quote for that job.',
           'In Pakistan and the wider South Asian solar market, BMS choice matters because load-shedding packs see daily deep cycles. A board that trips on fridge surge, mis-reads cell voltage, or cannot balance will strand a whole LiFePO4 bank.',
         ],
       },
@@ -60,22 +59,14 @@ export const blogPosts: BlogPost[] = [
         heading: 'Match series count before brand',
         paragraphs: [
           'LiFePO4 cells are nominally ~3.2 V each. Common pack maths: 4S ≈ 12.8 V, 8S ≈ 25.6 V, 16S ≈ 51.2 V. Your BMS series range must include that count — a 4–8S board will not run a 16S home hybrid pack.',
-          'Retailers that stock JK, JBD, and Daly boards in the region document the same rule: count cells in series first, then size continuous current above your inverter or load peak with margin.',
+          'Count the cells in series first, then size the continuous current above the inverter or load, with margin.',
         ],
       },
       {
         heading: 'Size continuous current with surge in mind',
         paragraphs: [
-          'Forum builders repeatedly size BMS continuous amps from the highest steady inverter/load draw, then leave headroom. Undersizing shows up as nuisance trips when a fridge compressor or pump starts.',
+          'Size the continuous amps from the highest steady inverter draw, then leave headroom. A board that is too small trips when a fridge compressor or pump starts.',
           'B-RUQ stocks Daly YH (60A), YK (100A), and YM (200A) on 4–8S ranges for mid to high discharge packs, plus LCD displays for on-pack monitoring — alongside our lithium, panel, and full-setup lines. Higher series / active-balance options (JBD, JK, Seplos-style) are quoted from catalog when your pack needs them.',
-        ],
-      },
-      {
-        heading: 'What Reddit builders say about Daly, JBD, and JK',
-        paragraphs: [
-          'In a November 2025 r/18650masterrace thread comparing JK, Daly, JBD, and XiaoXiang, multiple builders preferred JK for larger builds and JBD for compact packs; Daly was often ranked lower for reliability and app quality.',
-          'A separate r/SolarDIY thread on Daly BMS for a 48V 16S pack echoed mixed field results: some boards run for years; others switched to JK citing build quality, sensors, and app setup. An r/batteries thread called Daly “low tier,” JBD “mid,” and JK “high tier” among the ubiquitous Chinese options.',
-          'Those are community opinions, not lab certifications. For Karachi buyers, treat them as due-diligence signals: confirm series/current, ask about balance current and temperature sensing, and buy from a local supplier who can replace a dead board.',
         ],
       },
       {
@@ -97,24 +88,7 @@ export const blogPosts: BlogPost[] = [
           'Yes. A 51.2V LiFePO4 pack is typically 16S. Use a BMS whose series range includes 16S (or a dedicated 16S rack BMS), not a 4–8S board meant for 12V/24V packs.',
       },
     ],
-    sources: [
-      {
-        label: 'r/18650masterrace — JK BMS vs Daly vs JBD vs XiaoXiang',
-        url: 'https://www.reddit.com/r/18650masterrace/comments/1oszawq/jk_bms_vs_daly_vs_jbd_vs_xiaoxiang/',
-      },
-      {
-        label: 'r/SolarDIY — Daly BMS Experience (48V 16S)',
-        url: 'https://www.reddit.com/r/SolarDIY/comments/1paf0m5/daly_bms_experience/',
-      },
-      {
-        label: 'r/batteries — Daly BMS - Absolute Trash?',
-        url: 'https://www.reddit.com/r/batteries/comments/1t88w1f/daly_bms_absolute_trash/',
-      },
-      {
-        label: 'PowerRun — How to choose JK / JBD / Daly BMS (series & current)',
-        url: 'https://powerrun.in/bms-balancers/',
-      },
-    ],
+    sources: [],
   },
   {
     slug: 'daly-yh-yk-ym-bms-explained',
@@ -148,7 +122,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'YK 100A — the residential workhorse class',
         paragraphs: [
-          'YK 4–8S 100A is the step-up when your inverter draws harder. Forum and retail guides alike stress sizing continuous BMS current with margin above steady load; 100A is a common class for mid-size 24V packs.',
+          'YK 4–8S 100A is the step up when the inverter draws harder. Size the continuous current above the steady load. 100A is a common class for mid-size 24V packs.',
         ],
       },
       {
@@ -160,7 +134,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'LCD displays are not optional fluff',
         paragraphs: [
-          'Daly 3-inch and 4.3-inch LCDs appear alongside the BMS SKUs because installers want voltage, current, and protection status without opening an app. Community threads often criticize Daly’s Wi‑Fi/app experience; a wired LCD is a practical workaround for workshop and field use.',
+          'Daly 3-inch and 4.3-inch LCDs sit beside the BMS boards so you can read voltage, current, and protection status on the pack.',
         ],
       },
       {
@@ -177,26 +151,13 @@ export const blogPosts: BlogPost[] = [
           'Neither is universally better — YH is the 60A class and YK is the 100A class on the 4–8S Daly smart lines we stock. Choose by continuous current need.',
       },
     ],
-    sources: [
-      {
-        label: 'r/SolarDIY — Daly BMS Experience (app / Wi‑Fi notes)',
-        url: 'https://www.reddit.com/r/SolarDIY/comments/1paf0m5/daly_bms_experience/',
-      },
-      {
-        label: 'PowerRun — Daly Smart BMS series & current listings',
-        url: 'https://powerrun.in/bms-balancers/',
-      },
-      {
-        label: 'AmpereX Pakistan — Daly / JK / JBD product catalog context',
-        url: 'https://amperex.pk/products',
-      },
-    ],
+    sources: [],
   },
   {
     slug: 'lithium-vs-tubular-battery-pakistan',
     title: 'Lithium vs Tubular Batteries for Pakistan Inverters',
     excerpt:
-      'r/SolarPakistan buyers keep asking the same question for 3kW Nitrox-style systems — here is a clear, sourced answer without prices.',
+      'Lithium handles daily backup with less maintenance. Tubular still fits a rare outage and a smaller upfront budget.',
     datePublished: '2026-11-18',
     dateModified: '2026-11-28',
     author: 'B-RUQ Team',
@@ -204,29 +165,28 @@ export const blogPosts: BlogPost[] = [
     focusKeyword: 'lithium vs tubular battery Pakistan',
     seoTitle: 'Lithium vs Tubular Battery Pakistan | LiFePO4 for Solar | B-RUQ',
     seoDescription:
-      'Should you buy lithium or tubular for a Pakistan home inverter? Summary of r/SolarPakistan advice plus LiFePO4 depth-of-discharge basics — and why BMS compatibility still matters.',
-    image: '/images/products/lithium-battery.jpg',
-    imageAlt: 'Lithium e-bike battery mounted on a rear rack',
+      'Lithium or tubular for a Pakistan home inverter. LiFePO4 gives more usable capacity per cycle, and the pack still needs a BMS that matches the series count.',
+    image: '/images/products/bruq-lithium-battery.jpg',
+    imageAlt: 'Black B-RUQ lithium battery with the gold eagle logo',
     sections: [
       {
-        heading: 'The question from r/SolarPakistan',
+        heading: 'What changes with daily backup',
         paragraphs: [
-          'In September 2025, a homeowner on r/SolarPakistan asked whether to pair a 3kW Nitrox system with lithium or tubular batteries for home backup. Replies were blunt: lithium is better on nearly every technical axis; brand/inverter compatibility still matters.',
-          'Commenters highlighted less maintenance, longer life, better energy density, and that lithium pricing had fallen versus prior years. Several pointed buyers toward inverter-matched lithium packs or locally assembled LiFePO4 with clear warranty terms.',
+          'For a home inverter that runs every outage, lithium needs less maintenance and gives more usable energy from the same nominal size. Match the pack to the inverter voltage.',
+          'Tubular lead-acid can still suit a rare outage when the upfront budget is tight. Expect more maintenance and less usable depth of discharge.',
         ],
       },
       {
-        heading: 'Why LiFePO4 wins for frequent outages',
+        heading: 'Why LiFePO4 suits frequent outages',
         paragraphs: [
-          'A related r/batteries discussion from South Asia framed the same choice for frequent outages: LiFePO4 handles deep discharge and many cycles better than lead-acid; lead-acid remains mainly an upfront-budget option for occasional backup.',
-          'Lead-acid (including tubular) typically dislikes deep discharge; usable capacity is often planned near ~50% depth of discharge. LiFePO4 guides for Pakistan load-shedding commonly plan ~80% usable — so the same runtime needs less nominal kWh.',
+          'LiFePO4 handles deep discharge and many cycles better than lead-acid. Lead-acid, including tubular, is usually planned near half its rated capacity. A LiFePO4 bank is often planned near 80 percent usable, so the same runtime needs less nominal capacity.',
         ],
       },
       {
-        heading: 'Do not skip the BMS conversation',
+        heading: 'The pack still needs a BMS',
         paragraphs: [
-          'Every sealed LiFePO4 pack ships with (or requires) a BMS. If you build or service packs, series count and continuous amps come first — see our Daly YH/YK/YM guide. If you buy a finished B-RUQ pack, ask which BMS class protects it and whether it talks to your hybrid inverter.',
-          'r/SolarPakistan comparison threads also warn that cycle-life marketing numbers vary by datasheet; warranty years and heat management in Pakistani summers may matter more than a brochure cycle count.',
+          'Every LiFePO4 pack needs a BMS. Series count and continuous amps come first. See the Daly YH, YK, and YM guide. On a finished B-RUQ pack, ask which BMS protects it and whether it talks to the hybrid inverter.',
+          'Cycle-life numbers on a brochure vary. Warranty and how the pack handles a Pakistani summer matter more than a printed cycle count.',
         ],
       },
     ],
@@ -234,33 +194,16 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Is tubular ever the right call?',
         answer:
-          'Community consensus on r/SolarPakistan leans lithium for frequent backup. Tubular can still make sense for rare outages and a tight upfront budget — but expect more maintenance and less usable depth of discharge.',
+          'Tubular can still make sense for rare outages and a tight upfront budget. For frequent backup, lithium needs less maintenance and gives more usable capacity. Expect more upkeep if you stay with tubular.',
       },
     ],
-    sources: [
-      {
-        label: 'r/SolarPakistan — Lithium vs Tubular Battery',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1ncg26b/lithium_vs_tubular_battery/',
-      },
-      {
-        label: 'r/batteries — Lead acid or Li-ion with inverter',
-        url: 'https://www.reddit.com/r/batteries/comments/1kdmi92/which_battery_is_better_to_use_with_inverter_lead/',
-      },
-      {
-        label: 'r/SolarPakistan — 24V LiFePO4 local market comparison',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1t0s0dl/deep_dive_sidebyside_comparison_of_24v_lithium/',
-      },
-      {
-        label: 'LoadAndWatt — LiFePO4 vs tubular usable DoD for load shedding',
-        url: 'https://loadandwatt.com/pakistan-solar-load-shedding-calculator/',
-      },
-    ],
+    sources: [],
   },
   {
     slug: 'size-solar-system-load-shedding-pakistan',
     title: 'How to Size a Hybrid Solar System for Pakistan Load Shedding',
     excerpt:
-      'Inverter kW, battery kWh, and panel kW are three different maths problems — pulled from real Karachi / Pakistan threads.',
+      'Inverter kilowatts, battery kilowatt-hours, and panel kilowatts answer three different questions.',
     datePublished: '2026-11-24',
     dateModified: '2026-11-28',
     author: 'B-RUQ Team',
@@ -268,29 +211,28 @@ export const blogPosts: BlogPost[] = [
     focusKeyword: 'solar system size load shedding Pakistan',
     seoTitle: 'Size a Solar System for Pakistan Load Shedding | Karachi Guide | B-RUQ',
     seoDescription:
-      'How r/SolarPakistan users size hybrid inverters, LiFePO4 banks, and panels for load shedding. Practical rules for Karachi homes — plus why BMS current rating still belongs on the BOM.',
+      'Size the inverter, the lithium bank, and the panels as three separate numbers for load-shedding in Pakistan. The BMS current still belongs on the quote.',
     image: '/images/products/solar-roof.jpg',
     imageAlt: 'Rooftop solar panels on a residential building',
     sections: [
       {
-        heading: 'Real loads people post',
+        heading: 'Write the load list first',
         paragraphs: [
-          'An August 2026 r/SolarPakistan post asked for a full hybrid design under ~12-hour intermittent load shedding with a 1.5-ton AC, DC fans, LEDs, laptops, fridge, pump, iron, and washing machine. Experienced commenters suggested roughly a 6–8 kW inverter (oversizing for expansion), with panel and battery capacity debated based on daytime vs nighttime outages.',
-          'A Karachi first-floor thread with three 1.5-ton ACs pushed suggestions toward much larger arrays (around 15 kW class) — and reminded posters to measure actual KE meter units before locking a BOM.',
+          'List the appliances, including air conditioners, fans, lights, a fridge, a pump, and anything else that must run in an outage. The inverter has to cover what is on at the same time. The panels and the battery depend on whether that use is in the day or at night.',
+          'A home with one 1.5-ton AC is not the same quote as a home with three. Check the units you already use before you decide.',
         ],
       },
       {
-        heading: 'Three sizes, three formulas',
+        heading: 'What a full setup includes',
         paragraphs: [
-          'Pakistan-oriented calculators separate: (1) inverter from running watts + largest motor surge, (2) battery kWh from running kW × outage hours ÷ usable DoD, (3) panels from daily kWh ÷ (sun hours × system efficiency). Getting one right does not automatically fix the others.',
-          'Example planning rule published for a 1 kW continuous load: at 80% LiFePO4 usable DoD you need about 15 kWh nominal for 12 hours — scale linearly with your real running kW. Tubular at ~50% DoD needs more nominal kWh for the same runtime.',
+          'A full setup quote includes panels, an inverter, B-RUQ lithium, and a BMS. Daly YH, YK, and YM are 4–8S. A 51.2V pack needs a 16S board.',
         ],
       },
       {
         heading: 'Where BMS fits on a “full setup” quote',
         paragraphs: [
           'Finished lithium cabinets hide the BMS; DIY or service packs put it on the line item. Either way, continuous BMS current must clear inverter discharge, and series count must match the pack. B-RUQ quotes Daly YH/YK/YM for 4–8S builds, with other Chinese BMS brands for 16S racks and active-balance needs — as part of the same catalog that covers batteries, panels, and full setups.',
-          'When you WhatsApp us for a 3kW / 5kW / 10kW-style setup, lead with your load list and outage hours — we will return a BMS-aware bill of materials without publishing prices online.',
+          'When you WhatsApp us for a 3 kW, 5 kW, or 10 kW setup, send the load list and the outage hours. The quote includes a BMS. Prices stay off this page.',
         ],
       },
     ],
@@ -298,31 +240,10 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Is a 5kW hybrid enough for one 1.5-ton AC plus essentials?',
         answer:
-          'Often yes for many Karachi homes, but surge and simultaneous loads matter. Forum advice for heavier AC counts jumps to 8–15 kW class inverters — measure your running load before buying.',
+          'Often yes for one 1.5-ton AC plus lights and a fridge, if they are not all starting together. More air conditioners need a larger inverter. Measure the running load before you buy.',
       },
     ],
-    sources: [
-      {
-        label: 'r/SolarPakistan — Hybrid setup for 12-hr load shedding',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1vg7t1d/need_help_in_installing_the_hybrid_solar_setup/',
-      },
-      {
-        label: 'r/SolarPakistan — Installing solar for first floor (Karachi)',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1rmf7r1/installing_solar_for_first_floor_karachi/',
-      },
-      {
-        label: 'r/SolarPakistan — 20kW solar + battery advice (Karachi)',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1wxhmrh/need_advice_on_a_20kw_solar_battery_setup_in/',
-      },
-      {
-        label: 'LoadAndWatt — Pakistan solar load-shedding calculator',
-        url: 'https://loadandwatt.com/pakistan-solar-load-shedding-calculator/',
-      },
-      {
-        label: 'Zarkaar Power — 12-hour solar backup LFP sizing',
-        url: 'https://zarkaarpower.com/12-hour-solar-backup',
-      },
-    ],
+    sources: [],
   },
   {
     slug: '48v-vs-24v-lithium-battery-pakistan',
@@ -337,20 +258,20 @@ export const blogPosts: BlogPost[] = [
     seoTitle: '48V vs 24V Lithium Battery Pakistan | 51.2V LiFePO4 | B-RUQ',
     seoDescription:
       'Compare 24V and 48V/51.2V LiFePO4 for Pakistan solar homes. When 24V 100Ah still fits, when to move to 16S, and which BMS series range you need.',
-    image: '/images/products/energy-storage.jpg',
-    imageAlt: 'Energy storage batteries for residential solar systems',
+    image: '/images/products/bruq-lithium-battery.jpg',
+    imageAlt: 'Black B-RUQ lithium battery for 24V and 48V home banks',
     sections: [
       {
         heading: 'What local buyers compare',
         paragraphs: [
-          'An r/SolarPakistan deep-dive compared popular 24V 100Ah (~2.5–2.7 kWh) LiFePO4 options for workstation, fans, and fridge backup during short load-shedding windows — focusing on peak discharge, IP rating, parallel count, and warranty rather than brochure hype alone.',
-          'Broader Pakistan buyer guides describe 12V packs for small UPS loads, 24V for ~3 kW-class inverters, and 48V/51.2V (16S) as the standard for 5–8 kW+ hybrid homes.',
+          'A 24V 100Ah LiFePO4 bank is about 2.5 kWh. It can cover a workstation, fans, and a fridge for a short outage. Check peak discharge, the enclosure rating, how many packs you can parallel, and the warranty.',
+          '12V packs suit small UPS loads. 24V suits many inverters around 3 kW. 48V, which is 51.2V and 16S, is the usual bank for larger hybrid homes.',
         ],
       },
       {
         heading: 'Cable current and inverter pairing',
         paragraphs: [
-          'Higher voltage moves the same power at lower current — thinner cables and lower losses. That is why 51.2V wins for larger hybrid inverters. A 24V bank can still be correct if your inverter is 24V-only (common on some 3kW Nitrox-class systems discussed on r/SolarPakistan).',
+          'Higher voltage moves the same power at lower current, so the cables are thinner and the losses are lower. That is why 51.2V is the usual choice for a larger hybrid inverter. Keep 24V when the inverter is 24V only.',
         ],
       },
       {
@@ -360,24 +281,7 @@ export const blogPosts: BlogPost[] = [
         ],
       },
     ],
-    sources: [
-      {
-        label: 'r/SolarPakistan — 24V LiFePO4 side-by-side comparison',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1t0s0dl/deep_dive_sidebyside_comparison_of_24v_lithium/',
-      },
-      {
-        label: 'r/SolarPakistan — Lithium vs tubular (3kW Nitrox context)',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1ncg26b/lithium_vs_tubular_battery/',
-      },
-      {
-        label: 'Alladin Store — LiFePO4 sizes guide Pakistan (12V/24V/48V)',
-        url: 'https://alladin.pk/blogs/news/lithium-ion-battery-guide-pakistan-lifepo4-sizes-prices',
-      },
-      {
-        label: 'PowerRun — LiFePO4 series count (4S/8S/16S) for BMS selection',
-        url: 'https://powerrun.in/bms-balancers/',
-      },
-    ],
+    sources: [],
   },
   {
     slug: 'solar-panel-wattage-karachi-rooftops',
@@ -391,44 +295,92 @@ export const blogPosts: BlogPost[] = [
     focusKeyword: 'solar panels Karachi wattage',
     seoTitle: 'Solar Panel Wattages for Karachi Rooftops | B-RUQ',
     seoDescription:
-      'Common mono panel wattage classes for Karachi solar installs, how forum users estimate daily units, and how panels connect to lithium + BMS quotes at B-RUQ.',
+      'Mono panel classes used on Karachi roofs, and how those plates connect to a lithium bank and a BMS on a B-RUQ quote.',
     image: '/images/products/solar-panels-blue.jpg',
     imageAlt: 'Blue solar panels installed in an array',
     sections: [
       {
-        heading: 'What Karachi threads mention',
+        heading: 'Wattage classes on a quote',
         paragraphs: [
-          'A Karachi r/SolarPakistan discussion of a ~20 kW proposal referenced high-watt N-type bifacial modules (645W-class Jinko in that post) paired with a large hybrid inverter and expandable lithium. Commenters estimated summer daily generation with a rough “panel kW × 4–6 units” rule of thumb for planning — not a guarantee.',
-          'Smaller residential quotes in Pakistan retail catalogs commonly sit in the mid-500W to low-600W mono / N-type classes. Exact flash data and available brands change by container — always confirm the datasheet on your quote.',
+          'Large roofs are sometimes quoted with high-watt N-type modules. A summer planning figure of about 4 to 6 units per kilowatt of panels is only a sketch, not a guarantee.',
+          'Most home quotes sit in the mid-500W to low-600W mono and N-type classes. Confirm the datasheet on your quote. Brands and flash data change with the container.',
         ],
       },
       {
         heading: 'Panels do not replace battery maths',
         paragraphs: [
-          'Daytime-heavy load shedding can lean on panels + a modest battery; nighttime-heavy loads need more kWh storage even with a large roof. That split appears repeatedly in Pakistan sizing threads.',
+          'If the outage is mostly in the day, the plates do more of the work and the battery can be smaller. If the load runs at night, you need more storage even with a large roof.',
         ],
       },
       {
-        heading: 'Tie-back to B-RUQ’s BMS-first catalog',
+        heading: 'Panels, lithium, and a BMS',
         paragraphs: [
-          'We sell lithium batteries, BMS boards, panels, and full setups as equal product lines. Every lithium bank on that roof still needs correct BMS protection — which is why our guides dig deep on Daly YH/YK/YM and related boards. WhatsApp us with roof photos, KE units, and whether you already have an inverter.',
+          'We sell lithium batteries, BMS boards, panels, and full setups as equal lines. Every lithium bank still needs a BMS with the right series count and current. Daly YH, YK, and YM cover 4–8S. WhatsApp roof photos, your units, and whether you already have an inverter.',
         ],
       },
     ],
-    sources: [
+    sources: [],
+  },
+  {
+    slug: 'how-to-size-solar-system-from-appliance-loads',
+    title: 'How to Size a Solar System from Appliance Loads',
+    excerpt:
+      'Daytime loads run from the plates. The battery covers the night. Add a BMS. The result is only an idea.',
+    datePublished: '2026-11-28',
+    dateModified: '2026-11-28',
+    author: 'B-RUQ Team',
+    category: 'Systems',
+    focusKeyword: 'size solar system from appliance loads Pakistan',
+    seoTitle: 'Size a Solar System from Appliance Loads in Pakistan | B-RUQ',
+    seoDescription:
+      'List each appliance, its watts, and its hours. Daytime use runs from the solar plates. The lithium battery covers the night. Pair the bank with a BMS. This is only an idea, not a final design.',
+    image: '/images/products/solar-roof.jpg',
+    imageAlt: 'Rooftop solar panels on a residential building',
+    sections: [
       {
-        label: 'r/SolarPakistan — 20kW solar + battery setup in Karachi',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1wxhmrh/need_advice_on_a_20kw_solar_battery_setup_in/',
+        heading: 'Start with the appliances',
+        paragraphs: [
+          'Write down each appliance, how many you have, the watts on the label, and how many hours it runs in a day. Add those up. That list is the load. A fan that runs all day is not the same load as an iron that runs for twenty minutes.',
+        ],
       },
       {
-        label: 'r/SolarPakistan — Installing solar for first floor (Karachi)',
-        url: 'https://www.reddit.com/r/SolarPakistan/comments/1rmf7r1/installing_solar_for_first_floor_karachi/',
+        heading: 'Day loads run from the plates',
+        paragraphs: [
+          'While the sun is up, the solar plates carry the appliances that are on. The load calculator counts plates from a 555 W panel and shows the total kilowatts of that array. That count is a starting size for the roof, not a string layout or a final drawing.',
+        ],
       },
       {
-        label: 'LoadAndWatt — panel array sizing from daily kWh & sun hours',
-        url: 'https://loadandwatt.com/pakistan-solar-load-shedding-calculator/',
+        heading: 'The battery covers the night',
+        paragraphs: [
+          'After sunset the plates stop producing. The lithium bank has to cover the hours the appliances still run. The result names how many B-RUQ packs, at a voltage and amp-hour size, cover that day. One pack is not always enough.',
+        ],
+      },
+      {
+        heading: 'Plates and a BMS',
+        paragraphs: [
+          'The quote still needs both the plates and a BMS. A 12.8 V pack is 4S, 25.6 V is 8S, and 51.2 V is 16S. Daly YH, YK, and YM boards are 4–8S, at 60 A, 100 A, and 200 A. A 16S bank needs a 16S board, such as JBD, JK, or a rack BMS. The continuous current has to sit above the inverter draw.',
+        ],
+      },
+      {
+        heading: 'This is only an idea',
+        paragraphs: [
+          'These numbers are an initial sizing concept, not a final engineering design. Before you buy, check the real appliance demand, inverter surge, battery discharge, BMS current, cables, earthing, and the site. WhatsApp the load list and we will quote panels, lithium, and a BMS. Prices are not on this page.',
+        ],
       },
     ],
+    faq: [
+      {
+        question: 'Is this a final solar design?',
+        answer:
+          'No. It is an idea for a day in Pakistan. Ask us to check the load, the inverter, and the site before you purchase.',
+      },
+      {
+        question: 'Do the panels run the house at night?',
+        answer:
+          'No. The plates cover use while the sun is up. The battery covers the night.',
+      },
+    ],
+    sources: [],
   },
 ]
 

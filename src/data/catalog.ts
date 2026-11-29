@@ -65,10 +65,10 @@ export const categories: ProductCategory[] = [
     headline: 'B-RUQ LiFePO4 for Karachi homes & businesses',
     summary:
       'Own-brand B-RUQ LiFePO4 packs — 12V, 24V, and 48V/51.2V — for UPS, residential hybrid, and commercial storage across Pakistan.',
-    image: '/images/products/lithium-battery.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     seoTitle: 'B-RUQ Lithium Batteries Karachi | LiFePO4 12V 24V 48V Pakistan',
     seoDescription:
-      'B-RUQ LiFePO4 lithium batteries. 12V, 24V, and 48V/51.2V packs for solar and UPS. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
+      'B-RUQ LiFePO4 batteries in 12V, 24V, and 48V/51.2V for solar and UPS, plus EV bike and car pack quotes. WhatsApp quotes across Pakistan.',
   },
   {
     id: 'bms',
@@ -78,10 +78,10 @@ export const categories: ProductCategory[] = [
     headline: 'Daly YH · YK · YM and Chinese BMS boards',
     summary:
       'Daly smart BMS (4–8S 60A / 100A / 200A) and LCD displays, plus JBD, JK, and Seplos-style options for pack builders in Karachi and Pakistan.',
-    image: '/images/products/circuit-board.jpg',
+    image: '/images/products/bms-board.jpg',
     seoTitle: 'Daly BMS Karachi | YH YK YM Battery Management System Pakistan | B-RUQ',
     seoDescription:
-      'Daly YH, YK, and YM BMS and LCD displays. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
+      'Daly YH 4–8S 60A, YK 100A, and YM 200A BMS plus LCD displays. JBD, JK, and 16S rack boards quoted for 51.2V packs. WhatsApp quotes across Pakistan.',
   },
   {
     id: 'solar-panels',
@@ -94,7 +94,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/solar-panel.jpg',
     seoTitle: 'Solar Panels Karachi | Mono PERC Modules Pakistan | B-RUQ',
     seoDescription:
-      'Solar panels for homes and businesses. Common 550W–700W mono modules. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
+      'Solar panels for homes and businesses. Common 550W–700W mono modules. WhatsApp quotes and delivery across Pakistan.',
   },
   {
     id: 'solar-systems',
@@ -107,7 +107,7 @@ export const categories: ProductCategory[] = [
     image: '/images/products/solar-roof.jpg',
     seoTitle: 'Solar System Setup Karachi | 3kW 5kW 10kW Lithium Kits Pakistan',
     seoDescription:
-      'Complete solar system setups with lithium batteries and BMS. 3kW to 10kW packages. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan.',
+      'Complete solar system setups with lithium batteries and BMS. 3kW to 10kW packages. WhatsApp quotes and delivery across Pakistan.',
   },
 ]
 
@@ -129,8 +129,8 @@ export const brands: Brand[] = [
     categoryId: 'bms',
     origin: 'Dongguan Daly Electronics, China',
     summary:
-      'Confirmed supplier line: YH / YK / YM smart BMS and LCD displays for 4–8S LiFePO4 packs.',
-    image: '/images/products/circuit-board.jpg',
+      'YH, YK, and YM smart BMS boards and LCD displays for 4–8S LiFePO4 packs.',
+    image: '/images/products/daly-bms.jpg',
   },
   {
     id: 'jbd',
@@ -140,7 +140,7 @@ export const brands: Brand[] = [
     origin: 'China',
     summary:
       'Popular Bluetooth-capable BMS often used in DIY and commercial LiFePO4 packs across Pakistan.',
-    image: '/images/products/bms-board.jpg',
+    image: '/images/products/jbd-bms.jpg',
     placeholder: true,
   },
   {
@@ -151,7 +151,7 @@ export const brands: Brand[] = [
     origin: 'China',
     summary:
       'Active-balancing JK boards favored for high-current residential and rack packs.',
-    image: '/images/products/bms-board.jpg',
+    image: '/images/products/jk-bms.webp',
     placeholder: true,
   },
   {
@@ -162,7 +162,7 @@ export const brands: Brand[] = [
     origin: 'China',
     summary:
       'Rack/server-style BMS options commonly paired with 48V/51.2V energy cabinets.',
-    image: '/images/products/energy-storage.jpg',
+    image: '/images/products/bms-board.jpg',
     placeholder: true,
   },
   {
@@ -229,7 +229,7 @@ export const variants: ProductVariant[] = [
     shortDescription: 'Compact 1.28 kWh pack for UPS, lights, fans, and small DC kits.',
     description:
       'B-RUQ 12.8V 100Ah LiFePO4 prismatic pack sized for Karachi UPS and small backup loads. Long cycle life versus lead-acid with deep usable capacity. Pair with a matching BMS and charge controller.',
-    image: '/images/products/lithium-battery.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '12.8V nominal',
       Capacity: '100Ah',
@@ -252,7 +252,7 @@ export const variants: ProductVariant[] = [
     shortDescription: '2.56 kWh 12V bank for longer backup on low-voltage inverters.',
     description:
       'Doubled capacity for shops and homes still on 12V inverters. Ideal when you need more runtime without migrating voltage.',
-    image: '/images/products/battery-pack.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '12.8V nominal',
       Capacity: '200Ah',
@@ -274,7 +274,7 @@ export const variants: ProductVariant[] = [
     shortDescription: '2.56 kWh match for popular 2.5–3.5 kW 24V inverters.',
     description:
       'Standard 24V LiFePO4 pack for residential hybrid and off-grid inverters common in Pakistan. Lower cable losses than 12V for the same power.',
-    image: '/images/products/lithium-battery.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '25.6V nominal',
       Capacity: '100Ah',
@@ -297,7 +297,7 @@ export const variants: ProductVariant[] = [
     shortDescription: '~5.12 kWh for larger 24V residential banks.',
     description:
       'Higher-capacity 24V option when one AC and essentials need longer autonomy without jumping to 48V.',
-    image: '/images/products/energy-storage.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '25.6V nominal',
       Capacity: '200Ah',
@@ -319,7 +319,7 @@ export const variants: ProductVariant[] = [
     shortDescription: 'Pakistan’s go-to ~5.12 kWh home solar storage size.',
     description:
       '51.2V (16S) LiFePO4 pack for 5–8 kW hybrid inverters. The most requested residential lithium size in Karachi — efficient cabling and strong inverter compatibility.',
-    image: '/images/products/lithium-battery.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '51.2V nominal (16S)',
       Capacity: '100Ah',
@@ -342,7 +342,7 @@ export const variants: ProductVariant[] = [
     shortDescription: '~10.24 kWh for whole-home backup and light commercial.',
     description:
       'Double the energy of our 100Ah 51.2V pack. Built for longer load-shedding autonomy, one-inverter AC loads, and small commercial sites in Pakistan.',
-    image: '/images/products/energy-storage.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '51.2V nominal (16S)',
       Capacity: '200Ah',
@@ -365,7 +365,7 @@ export const variants: ProductVariant[] = [
     shortDescription: '~14.3 kWh commercial-leaning storage bank.',
     description:
       'High-capacity prismatic pack for clinics, offices, and multi-load residential properties needing extended autonomy.',
-    image: '/images/products/battery-pack.jpg',
+    image: '/images/products/bruq-lithium-battery.jpg',
     specs: {
       Voltage: '51.2V nominal (16S)',
       Capacity: '280Ah',
@@ -389,7 +389,7 @@ export const variants: ProductVariant[] = [
     shortDescription: 'Smart YH series BMS for mid-current LiFePO4 packs.',
     description:
       'Dongguan Daly Electronics YH smart BMS, 4–8 series, 60A continuous. Confirmed from B-RUQ supplier documentation for pack builders and service work in Pakistan.',
-    image: '/images/products/circuit-board.jpg',
+    image: '/images/products/bms-board.jpg',
     specs: {
       Series: '4–8S',
       Current: '60A',
@@ -432,7 +432,7 @@ export const variants: ProductVariant[] = [
     shortDescription: 'High-current YM series for large LiFePO4 banks.',
     description:
       'Daly YM smart BMS, 4–8S, 200A continuous. Confirmed for high-load residential and light commercial pack builds.',
-    image: '/images/products/circuit-board.jpg',
+    image: '/images/products/bms-board.jpg',
     specs: {
       Series: '4–8S',
       Current: '200A',
@@ -494,7 +494,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'bms',
     shortDescription: 'App-capable JBD board for DIY and service packs.',
     description:
-      'Catalog placeholder for JBD Bluetooth BMS commonly requested in Pakistan. Confirm series count and firmware with our team before order.',
+      'JBD Bluetooth BMS for lithium packs in Pakistan.',
     image: '/images/products/bms-board.jpg',
     specs: {
       Series: '4–16S (typical)',
@@ -515,8 +515,8 @@ export const variants: ProductVariant[] = [
     categoryId: 'bms',
     shortDescription: 'Active balancing for high-current rack packs.',
     description:
-      'Catalog placeholder for JK active-balance BMS. Popular for large 48V banks — stock and exact rating confirmed on WhatsApp.',
-    image: '/images/products/circuit-board.jpg',
+      'JK active-balance BMS. Popular for large 48V banks — stock and exact rating confirmed on WhatsApp.',
+    image: '/images/products/bms-board.jpg',
     specs: {
       Series: '8–24S (typical)',
       Current: '200A',
@@ -536,8 +536,8 @@ export const variants: ProductVariant[] = [
     categoryId: 'bms',
     shortDescription: 'Cabinet-style BMS for 51.2V energy racks.',
     description:
-      'Catalog placeholder for Seplos-style rack BMS used with 16S LiFePO4 cabinets. Ask for current stock and protocol compatibility.',
-    image: '/images/products/energy-storage.jpg',
+      'Seplos-style rack BMS used with 16S LiFePO4 cabinets. Ask for current stock and protocol compatibility.',
+    image: '/images/products/bms-board.jpg',
     specs: {
       Series: '16S',
       Form: 'Rack / cabinet',
@@ -558,7 +558,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Residential rooftop workhorse wattage for Karachi.',
     description:
-      'Catalog placeholder for LONGi ~555W mono modules widely used on Pakistan homes. Exact flash data and bifacial options confirmed at quote time.',
+      'LONGi ~555W mono modules widely used on Pakistan homes.',
     image: '/images/products/solar-panels-blue.jpg',
     specs: {
       Power: '555W class',
@@ -580,7 +580,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Higher wattage mono for denser roof layouts.',
     description:
-      'Catalog placeholder for LONGi 580W-class modules when roof space is limited.',
+      'LONGi 580W-class modules when roof space is limited.',
     image: '/images/products/solar-panel.jpg',
     specs: {
       Power: '580W class',
@@ -600,7 +600,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Trusted PERC modules for homes and small C&I.',
     description:
-      'Catalog placeholder for JA Solar ~560W modules. Confirm series and warranty terms on WhatsApp.',
+      'JA Solar ~560W modules. Confirm series and warranty terms on WhatsApp.',
     image: '/images/products/solar-panel.jpg',
     specs: {
       Power: '560W class',
@@ -621,7 +621,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'N-type efficiency for commercial roofs.',
     description:
-      'Catalog placeholder for JA Solar N-type ~610W modules aimed at commercial Karachi installs.',
+      'JA Solar N-type ~610W modules aimed at commercial Karachi installs.',
     image: '/images/products/solar-farm.jpg',
     specs: {
       Power: '610W class',
@@ -641,7 +641,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Tiger-class wattage for residential arrays.',
     description:
-      'Catalog placeholder for JinkoSolar ~575W modules popular with installers across Pakistan.',
+      'JinkoSolar ~575W modules popular with installers across Pakistan.',
     image: '/images/products/solar-panels-blue.jpg',
     specs: {
       Power: '575W class',
@@ -661,7 +661,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'High-power Neo-class modules for C&I.',
     description:
-      'Catalog placeholder for JinkoSolar ~620W Neo modules for factories and large roofs.',
+      'JinkoSolar ~620W Neo modules for factories and large roofs.',
     image: '/images/products/solar-farm.jpg',
     specs: {
       Power: '620W class',
@@ -680,7 +680,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Durable 550W mono for banks and homes.',
     description:
-      'Catalog placeholder for Canadian Solar ~550W modules. Ask for available stock batches.',
+      'Canadian Solar ~550W modules. Ask for available stock batches.',
     image: '/images/products/solar-roof.jpg',
     specs: {
       Power: '550W class',
@@ -699,7 +699,7 @@ export const variants: ProductVariant[] = [
     categoryId: 'solar-panels',
     shortDescription: 'Bifacial high-watt modules for commercial yards.',
     description:
-      'Catalog placeholder for Canadian Solar bifacial ~670W modules where rear-side gain is available.',
+      'Canadian Solar bifacial ~670W modules where rear-side gain is available.',
     image: '/images/products/solar-farm.jpg',
     specs: {
       Power: '670W class',
@@ -719,9 +719,9 @@ export const variants: ProductVariant[] = [
     name: '3kW Residential Solar Setup',
     brandId: 'b-ruq-systems',
     categoryId: 'solar-systems',
-    shortDescription: 'Entry hybrid kit: panels + 24V lithium + BMS narrative.',
+    shortDescription: 'Panels, a 24V lithium bank, an inverter, and a BMS.',
     description:
-      'Packaged ~3kW residential setup sized for essential loads in Karachi homes. Typical bill of materials includes mono panels, hybrid inverter, B-RUQ 24V LiFePO4, and matched BMS. Final sizing on WhatsApp after load survey.',
+      'A 3 kW home setup for essential loads in Pakistan: mono panels, a hybrid inverter, B-RUQ 24V LiFePO4, and a matched BMS. WhatsApp your loads and we will size the quote.',
     image: '/images/products/solar-roof.jpg',
     specs: {
       Class: '3kW',
@@ -782,13 +782,13 @@ export const variants: ProductVariant[] = [
     name: 'Custom Solar + Lithium Design',
     brandId: 'b-ruq-systems',
     categoryId: 'solar-systems',
-    shortDescription: 'Engineered quote from load list to bill of materials.',
+    shortDescription: 'A quote built from your loads, hours, and roof.',
     description:
-      'Tell us your loads, backup hours, and roof space. We design a custom panel + inverter + B-RUQ lithium + BMS package for Karachi or anywhere in Pakistan.',
+      'Tell us your loads, backup hours, and roof space. We quote panels, an inverter, B-RUQ lithium, and a BMS for Karachi or anywhere in Pakistan.',
     image: '/images/products/energy-storage.jpg',
     specs: {
       Class: 'Custom',
-      Process: 'Load survey → BOM → WhatsApp quote',
+      Quote: 'Loads, hours, and roof on WhatsApp',
       Market: 'Pakistan-wide',
     },
     tags: ['custom', 'design', 'quote'],

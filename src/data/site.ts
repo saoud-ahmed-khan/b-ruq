@@ -8,11 +8,10 @@
 export const SITE = {
   name: 'B-RUQ',
   legalName: 'B-RUQ',
-  tradingAs: 'ABZ Solar Energy',
   tagline: 'Power Today... Better Tomorrow',
   categoryLine: 'LITHIUM BATTERIES · BMS · SOLAR',
   description:
-    'B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and complete solar setups. Visit the Saddar, Karachi showroom or WhatsApp a quote. Quotes and delivery cover all of Pakistan. No online prices.',
+    'B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS boards, solar panels, and complete solar setups. WhatsApp a quote. Quotes and delivery cover all of Pakistan. No online prices.',
   address: {
     street: 'M-18, 1st Floor, Odean Center, Regal Chowk, Saddar',
     city: 'Karachi',
@@ -36,12 +35,8 @@ export const SITE = {
     ).replace(/\D/g, '')
     return !n || n === '923000000000'
   })(),
-  siteUrl: (
-    (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
-    (typeof window !== 'undefined'
-      ? window.location.origin
-      : 'https://b-ruq.example.com')
-  ).replace(/\/$/, ''),
+  /** Public canonical origin. Do not swap this for the dev server origin. */
+  siteUrl: 'https://b-ruq.com',
   logoPath: '/images/b-ruq-logo.png',
   emailPlaceholder: 'quotes@b-ruq.pk',
   hours: 'Mon–Sat 11:00–21:00 PKT',

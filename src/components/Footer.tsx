@@ -22,8 +22,7 @@ export function Footer() {
           <p className="footer-tag">{SITE.tagline}</p>
           <p className="footer-desc">
             Lithium batteries, BMS boards, solar panels, and full solar setups.
-            Visit the Karachi showroom or WhatsApp a quote. We quote and deliver
-            across Pakistan.
+            WhatsApp a quote. We quote and deliver across Pakistan.
           </p>
         </div>
 
@@ -47,23 +46,22 @@ export function Footer() {
               </li>
             ))}
             <li>
+              <Link to="/load-calculator">Load calculator</Link>
+            </li>
+            <li>
               <Link to="/blog">All guides</Link>
             </li>
           </ul>
         </div>
 
         <div>
-          <h2 className="footer-heading">Visit &amp; contact</h2>
-          <address className="footer-address">
-            {SITE.address.full}
-          </address>
-          <p>Showroom in Karachi. Quotes and delivery across Pakistan.</p>
+          <h2 className="footer-heading">Contact</h2>
           <p className="footer-hours">{SITE.hours}</p>
           <WhatsAppButton message={generalQuoteMessage()} label="WhatsApp us" />
         </div>
       </div>
       <div className="site-footer__bar">
-        <p>© {new Date().getFullYear()} {SITE.name}. Trading via {SITE.tradingAs}.</p>
+        <p>© {new Date().getFullYear()} {SITE.name}.</p>
         <p>Prices on WhatsApp only — quotes and delivery across Pakistan.</p>
       </div>
     </footer>

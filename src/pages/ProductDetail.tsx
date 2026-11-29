@@ -31,10 +31,11 @@ export function ProductDetail() {
 
   const path = `/products/${category.slug}/${brand.slug}/${variant.slug}`
   const isBms = category.id === 'bms'
+  const bmsName = /bms/i.test(brand.name) ? brand.name : `${brand.name} BMS`
   const title = isBms
-    ? `${variant.name} Karachi | Daly BMS Pakistan | B-RUQ`
-    : `${variant.name} | ${brand.name} | B-RUQ Karachi`
-  const description = `${variant.shortDescription} Showroom in Saddar, Karachi. WhatsApp for a quote and delivery across Pakistan — no online prices.`
+    ? `${variant.name} | ${bmsName} Karachi | B-RUQ Pakistan`
+    : `${variant.name} Karachi | ${brand.name} | B-RUQ Pakistan`
+  const description = `${variant.shortDescription} WhatsApp for a quote and delivery across Pakistan.`
 
   const guides =
     category.id === 'bms'
@@ -80,7 +81,12 @@ export function ProductDetail() {
 
       <div className="detail-layout">
         <div className="detail-layout__media">
-          <img src={variant.image} alt={variant.name} />
+          <img
+            src={variant.image}
+            alt={variant.name}
+            width={1200}
+            height={900}
+          />
         </div>
         <div className="detail-layout__body">
           <Breadcrumbs
@@ -101,12 +107,6 @@ export function ProductDetail() {
           <h1>{variant.name}</h1>
           <p className="lede">{variant.shortDescription}</p>
           <p>{variant.description}</p>
-          {variant.placeholder ? (
-            <p className="badge">Catalog placeholder — confirm stock on WhatsApp</p>
-          ) : null}
-          {variant.source === 'invoice' ? (
-            <p className="badge badge--gold">Supplier-confirmed SKU</p>
-          ) : null}
           <p className="sku">SKU: {variant.sku}</p>
           <WhatsAppButton
             message={productQuoteMessage({

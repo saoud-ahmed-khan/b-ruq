@@ -10,7 +10,7 @@ export function About() {
     <>
       <Seo
         title="About B-RUQ Karachi | Lithium, BMS, Solar Panels & Setups"
-        description="B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom at Odean Center, Saddar, Karachi. Quotes and delivery cover all of Pakistan. Trading via ABZ Solar Energy."
+        description="B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom at Odean Center, Saddar, Karachi. Quotes and delivery cover all of Pakistan."
         path="/about"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
@@ -42,23 +42,9 @@ export function About() {
           <strong>solar panels</strong>, and <strong>full solar setups</strong>.
         </p>
         <p>
-          Products are imported from China. Visit the showroom or WhatsApp a
-          quote. Quotes and delivery cover all of Pakistan. Trading identity:{' '}
-          {SITE.tradingAs}. Showroom: {SITE.address.full}. Open {SITE.hours}.
-        </p>
-        <h2>Why our guides emphasize BMS</h2>
-        <p>
-          Battery management systems have fewer clear Pakistan-focused resources
-          than batteries or panels. We publish deep BMS guides (Daly YH / YK /
-          YM, series sizing, JBD / JK context) so buyers can find trustworthy
-          answers — while the storefront still presents every category
-          professionally.
-        </p>
-        <h2>How buying works</h2>
-        <p>
-          There are no prices on this website. Use Request quote —
-          messages are prefilled with product context — and we confirm stock and
-          pricing directly.
+          Products are imported from China. WhatsApp a quote. Quotes and
+          delivery cover all of Pakistan. Address: {SITE.address.full}. Open{' '}
+          {SITE.hours}.
         </p>
         <WhatsAppButton message={generalQuoteMessage()} />
       </div>

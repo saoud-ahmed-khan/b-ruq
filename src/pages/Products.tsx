@@ -2,14 +2,14 @@ import { Link } from 'react-router-dom'
 import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { categories } from '../data/catalog'
-import { breadcrumbJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, itemListJsonLd } from '../lib/seo'
 
 export function Products() {
   return (
     <>
       <Seo
         title="Products | Lithium Batteries, BMS, Solar Panels & Systems | B-RUQ Karachi"
-        description="Browse B-RUQ LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom in Saddar, Karachi. WhatsApp quotes and delivery across Pakistan."
+        description="Browse B-RUQ LiFePO4 batteries, Daly BMS boards, solar panels, and full solar setups. WhatsApp a quote. Delivery covers all of Pakistan."
         path="/products"
         jsonLd={[
           {
@@ -18,6 +18,16 @@ export function Products() {
               { name: 'Home', path: '/' },
               { name: 'Products', path: '/products' },
             ]),
+          },
+          {
+            id: 'ld-list',
+            data: itemListJsonLd(
+              'B-RUQ product lines',
+              categories.map((category) => ({
+                name: category.name,
+                path: `/products/${category.slug}`,
+              })),
+            ),
           },
         ]}
       />
@@ -38,7 +48,17 @@ export function Products() {
       <div className="section category-grid">
         {categories.map((c) => (
           <Link key={c.id} to={`/products/${c.slug}`} className="category-tile">
-            <img src={c.image} alt="" loading="lazy" />
+            <img
+              src={c.image}
+              alt={
+                c.id === 'lithium-batteries'
+                  ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
+                  : `${c.name} from B-RUQ in Karachi`
+              }
+              width={1200}
+              height={800}
+              loading="lazy"
+            />
             <div>
               <h2>{c.name}</h2>
               <p>{c.summary}</p>

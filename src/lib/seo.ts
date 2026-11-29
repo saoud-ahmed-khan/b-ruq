@@ -28,8 +28,7 @@ export function applySeo({
   document.title = title
 
   upsertMeta('name', 'description', description)
-  upsertMeta('name', 'robots', noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large')
-  upsertMeta('name', 'keywords', SITE.keywords.join(', '))
+  upsertMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
   upsertMeta('name', 'geo.region', 'PK-SD')
   upsertMeta('name', 'geo.placename', 'Karachi')
   upsertMeta('name', 'author', SITE.name)
@@ -94,16 +93,15 @@ export function clearJsonLd(id: string): void {
 export function localBusinessJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ElectronicsStore',
     '@id': `${SITE.siteUrl}/#business`,
     name: SITE.name,
-    alternateName: [SITE.legalName, SITE.tradingAs, 'B RUQ'],
+    alternateName: 'B RUQ',
     description: SITE.description,
     url: SITE.siteUrl,
-    image: absoluteUrl(SITE.logoPath),
+    image: absoluteUrl('/images/hero-ev-solar.png'),
     logo: absoluteUrl(SITE.logoPath),
-    telephone: `+${SITE.whatsappNumber.replace(/\D/g, '')}`,
-    email: SITE.emailPlaceholder,
+    telephone: '+923340394150',
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address.street,
@@ -111,25 +109,38 @@ export function localBusinessJsonLd() {
       addressRegion: SITE.address.region,
       addressCountry: SITE.address.countryCode,
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: SITE.geo.latitude,
-      longitude: SITE.geo.longitude,
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+      ],
+      opens: '11:00',
+      closes: '21:00',
     },
-    openingHours: 'Mo-Sa 11:00-21:00',
-    priceRange: '$$',
     areaServed: [
       { '@type': 'City', name: 'Karachi' },
       { '@type': 'Country', name: 'Pakistan' },
     ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+923340394150',
+      contactType: 'sales',
+      areaServed: 'PK',
+      availableLanguage: 'en',
+    },
     knowsAbout: [
-      'Battery Management System',
+      'Battery management systems',
       'Daly BMS',
       'LiFePO4 lithium batteries',
+      'EV bike lithium batteries',
       'Solar panels',
-      'Solar system installation',
+      'Solar system setups',
     ],
-    sameAs: [],
   }
 }
 
@@ -144,6 +155,23 @@ export function breadcrumbJsonLd(
       position: i + 1,
       name: item.name,
       item: absoluteUrl(item.path),
+    })),
+  }
+}
+
+export function itemListJsonLd(
+  name: string,
+  items: { name: string; path: string }[],
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name,
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
     })),
   }
 }
@@ -182,15 +210,6 @@ export function productJsonLd(product: {
     brand: { '@type': 'Brand', name: product.brand },
     category: product.category,
     url: absoluteUrl(product.path),
-    offers: {
-      '@type': 'Offer',
-      url: absoluteUrl(product.path),
-      availability: 'https://schema.org/InStock',
-      priceCurrency: 'PKR',
-      /** Price omitted on site — use ContactPoint via WhatsApp */
-      description: 'Request quote via WhatsApp — prices not listed online',
-      seller: { '@type': 'Organization', name: SITE.name },
-    },
   }
 }
 

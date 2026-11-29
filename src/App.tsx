@@ -9,6 +9,7 @@ import { Blog } from './pages/Blog'
 import { BlogPostPage } from './pages/BlogPost'
 import { About } from './pages/About'
 import { Contact } from './pages/Contact'
+import { LoadCalculator } from './pages/LoadCalculator'
 import { NotFound } from './pages/NotFound'
 
 export default function App() {
@@ -27,6 +28,7 @@ export default function App() {
             path="products/:categorySlug/:brandSlug/:variantSlug"
             element={<ProductDetail />}
           />
+          <Route path="load-calculator" element={<LoadCalculator />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<BlogPostPage />} />
           <Route path="about" element={<About />} />

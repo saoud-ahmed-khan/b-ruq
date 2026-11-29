@@ -7,11 +7,12 @@ import {
   getCategory,
   getBrandsByCategory,
 } from '../data/catalog'
-import { bmsFaqs } from '../data/faq'
+import { bmsFaqs, lithiumFaqs, systemFaqs } from '../data/faq'
 import { blogPosts } from '../data/blog'
 import {
   breadcrumbJsonLd,
   faqJsonLd,
+  itemListJsonLd,
 } from '../lib/seo'
 import { generalQuoteMessage } from '../lib/whatsapp'
 import { NotFound } from './NotFound'
@@ -45,9 +46,27 @@ export function CategoryPage() {
       ]),
     },
   ]
-  if (category.id === 'bms') {
-    jsonLd.push({ id: 'ld-faq', data: faqJsonLd(bmsFaqs) })
+  const categoryFaqs =
+    category.id === 'bms'
+      ? bmsFaqs
+      : category.id === 'lithium-batteries'
+        ? lithiumFaqs
+        : category.id === 'solar-systems'
+          ? systemFaqs
+          : []
+  if (categoryFaqs.length) {
+    jsonLd.push({ id: 'ld-faq', data: faqJsonLd(categoryFaqs) })
   }
+  jsonLd.push({
+    id: 'ld-list',
+    data: itemListJsonLd(
+      `${category.name} brands`,
+      brands.map((brand) => ({
+        name: brand.name,
+        path: `/products/${category.slug}/${brand.slug}`,
+      })),
+    ),
+  })
 
   return (
     <>
@@ -77,7 +96,11 @@ export function CategoryPage() {
         </div>
         <img
           src={category.image}
-          alt={`${category.name} available from B-RUQ Karachi`}
+          alt={
+            category.id === 'lithium-batteries'
+              ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
+              : `${category.name} available from B-RUQ Karachi`
+          }
           className="page-hero__img"
         />
       </div>
@@ -91,12 +114,15 @@ export function CategoryPage() {
               to={`/products/${category.slug}/${b.slug}`}
               className="brand-card"
             >
-              <img src={b.image} alt="" loading="lazy" />
+              <img
+                src={b.image}
+                alt={b.name}
+                width={1200}
+                height={800}
+                loading="lazy"
+              />
               <h3>{b.name}</h3>
               <p>{b.summary}</p>
-              {b.placeholder ? (
-                <span className="badge">Catalog · confirm stock</span>
-              ) : null}
               {b.origin ? <p className="muted">{b.origin}</p> : null}
             </Link>
           ))}
@@ -116,9 +142,19 @@ export function CategoryPage() {
         </section>
       ) : null}
 
-      {category.id === 'bms' ? (
+      {categoryFaqs.length ? (
         <div className="section">
-          <FaqBlock title="BMS FAQs" faqs={bmsFaqs} />
+          <FaqBlock
+            title={
+              category.id === 'bms'
+                ? 'BMS questions'
+                : category.id === 'lithium-batteries'
+                  ? 'Lithium questions'
+                  : 'Setup questions'
+            }
+            faqs={categoryFaqs}
+            open
+          />
         </div>
       ) : null}
     </>
