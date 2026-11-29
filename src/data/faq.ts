@@ -63,6 +63,11 @@ export const buyerAnswers = [
 
 export const lithiumFaqs = [
   {
+    question: 'Is a lithium battery better than a tubular battery?',
+    answer:
+      'For daily solar and load-shedding use, usually yes. A LiFePO4 lithium battery lasts several times more cycles, can be discharged deeper, charges faster and needs no water topping. It costs more up front, so WhatsApp us for a lithium battery price next to your current tubular setup.',
+  },
+  {
     question: 'Is 24V or 48V lithium the right bank in Pakistan?',
     answer:
       'Match the inverter. A 51.2V LiFePO4 bank (called 48V) is the usual choice for a hybrid home inverter. A 25.6V bank fits smaller inverters and some UPS loads. The BMS series count has to match that voltage: 8S for 24V-class packs and 16S for 51.2V.',
@@ -76,6 +81,11 @@ export const lithiumFaqs = [
 
 export const systemFaqs = [
   {
+    question: 'What does a complete solar system include?',
+    answer:
+      'Solar panels (solar plates), a hybrid inverter, a lithium battery bank, a BMS (battery management system), mounting and cabling. B-RUQ quotes all of it together from 3kW to 10kW.',
+  },
+  {
     question: 'How do I size a solar setup for load-shedding?',
     answer:
       'A full setup quote includes panels, an inverter, B-RUQ lithium, and a BMS. A 3kW essentials quote is not a 10kW quote.',
@@ -83,6 +93,11 @@ export const systemFaqs = [
 ]
 
 export const bmsFaqs = [
+  {
+    question: 'What is a BMS (battery management system)?',
+    answer:
+      'A BMS is the electronic board that protects a lithium battery pack. It cuts off over-charge, over-discharge, over-current and short circuits, monitors temperature, and balances the cells. Every LiFePO4 pack needs a BMS matched to its series count and current.',
+  },
   {
     question: 'How do I choose between Daly YH, YK, and YM?',
     answer:
@@ -97,5 +112,23 @@ export const bmsFaqs = [
     question: 'Do you sell JBD and JK BMS as well as Daly?',
     answer:
       'Yes. Daly YH, YK, and YM are in stock. JBD, JK, and Seplos-style boards are quoted on WhatsApp.',
+  },
+]
+
+export const panelFaqs = [
+  {
+    question: 'Are solar plates and solar panels the same thing?',
+    answer:
+      'Yes. Solar plate is the everyday name in Pakistan for a solar panel. B-RUQ quotes LONGi, JA Solar, JinkoSolar and Canadian Solar panels from 550W to 670W.',
+  },
+  {
+    question: 'How many solar panels do I need?',
+    answer:
+      'It depends on your daytime load, battery charging and roof space. A 5kW home system usually needs about 9 to 10 panels of 550W to 580W. Use the load calculator or WhatsApp your appliance list for a sized quote.',
+  },
+  {
+    question: 'Which is better, mono PERC or N-type solar panels?',
+    answer:
+      'N-type panels are slightly more efficient and lose less power in heat, which helps on Karachi roofs. Mono PERC panels cost less per watt. Both are common in Pakistan; we quote either.',
   },
 ]
