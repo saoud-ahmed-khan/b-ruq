@@ -18,6 +18,7 @@ export const SITE = {
     region: 'Sindh',
     country: 'Pakistan',
     countryCode: 'PK',
+    postalCode: '74400',
     full: 'M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi, Pakistan',
   },
   geo: {
@@ -40,8 +41,14 @@ export const SITE = {
   })(),
   /** Public canonical origin. Do not swap this for the dev server origin. */
   siteUrl: 'https://b-ruq.com',
-  logoPath: '/images/b-ruq-logo.png',
+  logoPath: '/images/b-ruq-logo-512.png',
   hours: 'Mon–Sat 11:00–21:00 PKT',
+  /**
+   * Public profiles of the business: Google Maps listing, Facebook, Instagram,
+   * TikTok, YouTube. Add each full URL here. Search engines use these links to
+   * tie the profiles to this site.
+   */
+  sameAs: [] as string[],
   /** Discovery / SEO keyword set — BMS terms weighted, all lines present */
   keywords: [
     'BMS Karachi',

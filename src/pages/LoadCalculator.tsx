@@ -19,9 +19,9 @@ import {
 import { downloadLoadPdf } from '../lib/loadPdf'
 import { absoluteUrl, breadcrumbJsonLd, faqJsonLd } from '../lib/seo'
 
-const pageTitle = 'Pakistan Solar Load Sizing | Panels, Lithium Battery & BMS | B-RUQ'
+const pageTitle = 'Solar Load Calculator Pakistan | Panels, Battery & BMS Size | B-RUQ'
 const pageDescription =
-  'Size solar panels, a lithium battery, and BMS current for a day in Pakistan. It is not a final design.'
+  'Free solar load calculator for Pakistan. Enter your appliances to estimate solar panels, lithium battery kWh, inverter and BMS size, then download a PDF.'
 
 const CITIES = ['Karachi', 'Lahore', 'Islamabad', 'Peshawar', 'Quetta']
 
@@ -246,6 +246,7 @@ export function LoadCalculator() {
               inLanguage: 'en',
               isAccessibleForFree: true,
               areaServed: { '@type': 'Country', name: 'Pakistan' },
+              offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
               provider: { '@id': 'https://b-ruq.com/#business' },
             },
           },
@@ -259,7 +260,7 @@ export function LoadCalculator() {
               { name: 'Load calculator' },
             ]}
           />
-          <h1>Pakistan load calculator</h1>
+          <h1>Solar load calculator for Pakistan</h1>
           <p>
             A preliminary estimate for one day and one night. It is not a final design.
           </p>

@@ -2,18 +2,33 @@ import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { SITE } from '../data/site'
-import { breadcrumbJsonLd, localBusinessJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, localBusinessJsonLd, webPageJsonLd } from '../lib/seo'
+
+const TITLE = 'About B-RUQ | Lithium Battery, BMS & Solar Supplier in Karachi'
+const DESCRIPTION =
+  'B-RUQ is a Karachi supplier of LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels and full solar setups. Showroom at Odean Center, Saddar.'
 import { generalQuoteMessage } from '../lib/whatsapp'
 
 export function About() {
   return (
     <>
       <Seo
-        title="About B-RUQ Karachi | Lithium, BMS, Solar Panels & Setups"
-        description="B-RUQ supplies LiFePO4 lithium batteries, Daly and Chinese BMS, solar panels, and full solar setups. Showroom at Odean Center, Saddar, Karachi. Quotes and delivery cover all of Pakistan."
+        title={TITLE}
+        description={DESCRIPTION}
         path="/about"
+        image="/images/products/ev-bikes-showroom.jpg"
+        imageAlt="B-RUQ showroom in Saddar, Karachi"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              type: 'AboutPage',
+              name: TITLE,
+              description: DESCRIPTION,
+              path: '/about',
+            }),
+          },
           {
             id: 'ld-breadcrumb',
             data: breadcrumbJsonLd([
@@ -30,7 +45,7 @@ export function About() {
             { name: 'About' },
           ]}
         />
-        <h1>About B-RUQ</h1>
+        <h1>About B-RUQ — lithium, BMS &amp; solar in Karachi</h1>
         <p className="lede">{SITE.tagline}</p>
       </div>
       <div className="section prose">

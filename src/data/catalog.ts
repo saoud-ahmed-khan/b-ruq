@@ -44,6 +44,8 @@ export interface ProductCategory {
   slug: string
   name: string
   shortName: string
+  /** Visible page heading, phrased the way buyers search. */
+  h1: string
   headline: string
   summary: string
   image: string
@@ -62,24 +64,26 @@ export const categories: ProductCategory[] = [
     slug: 'lithium-batteries',
     name: 'Lithium Batteries',
     shortName: 'Batteries',
+    h1: 'LiFePO4 lithium batteries in Karachi',
     headline: 'B-RUQ LiFePO4 for Karachi homes & businesses',
     summary:
       'Own-brand B-RUQ LiFePO4 packs — 12V, 24V, and 48V/51.2V — for UPS, residential hybrid, and commercial storage across Pakistan.',
     image: '/images/products/bruq-lithium-battery.jpg',
-    seoTitle: 'B-RUQ Lithium Batteries Karachi | LiFePO4 12V 24V 48V Pakistan',
+    seoTitle: 'Lithium Battery Karachi | LiFePO4 12V 24V 48V Pakistan | B-RUQ',
     seoDescription:
-      'B-RUQ LiFePO4 batteries in 12V, 24V, and 48V/51.2V for solar and UPS, plus EV bike and car pack quotes. WhatsApp quotes across Pakistan.',
+      'B-RUQ LiFePO4 lithium batteries in 12V, 24V and 48V (51.2V) for solar, UPS and EV bikes. Karachi showroom, WhatsApp quotes, delivery across Pakistan.',
   },
   {
     id: 'bms',
     slug: 'bms',
     name: 'Battery Management Systems',
     shortName: 'BMS',
+    h1: 'BMS boards in Karachi — Daly, JBD & JK',
     headline: 'Daly YH · YK · YM and Chinese BMS boards',
     summary:
       'Daly smart BMS (4–8S 60A / 100A / 200A) and LCD displays, plus JBD, JK, and Seplos-style options for pack builders in Karachi and Pakistan.',
     image: '/images/products/bms-board.jpg',
-    seoTitle: 'Daly BMS Karachi | YH YK YM Battery Management System Pakistan | B-RUQ',
+    seoTitle: 'Daly BMS Karachi | YH YK YM, JBD & JK BMS Pakistan | B-RUQ',
     seoDescription:
       'Daly YH 4–8S 60A, YK 100A, and YM 200A BMS plus LCD displays. JBD, JK, and 16S rack boards quoted for 51.2V packs. WhatsApp quotes across Pakistan.',
   },
@@ -88,26 +92,28 @@ export const categories: ProductCategory[] = [
     slug: 'solar-panels',
     name: 'Solar Panels',
     shortName: 'Panels',
+    h1: 'Solar panels in Karachi',
     headline: 'Mono PERC & N-type panels for Pakistan roofs',
     summary:
       'Residential and commercial module wattages common in the Pakistan market — quote by brand, wattage, and install scope.',
     image: '/images/products/solar-panel.jpg',
-    seoTitle: 'Solar Panels Karachi | Mono PERC Modules Pakistan | B-RUQ',
+    seoTitle: 'Solar Panels Karachi | Longi, JA, Jinko 550W–670W | B-RUQ',
     seoDescription:
-      'Solar panels for homes and businesses. Common 550W–700W mono modules. WhatsApp quotes and delivery across Pakistan.',
+      'Longi, JA Solar, Jinko and Canadian Solar panels, 550W to 670W mono PERC, N-type and bifacial. WhatsApp a quote from Karachi, delivery across Pakistan.',
   },
   {
     id: 'solar-systems',
     slug: 'solar-systems',
     name: 'Full Solar Setups',
     shortName: 'Systems',
+    h1: 'Solar system setups with lithium storage',
     headline: 'Packaged solar kits with lithium storage',
     summary:
       '3kW, 5kW, 10kW-style residential and commercial setups combining panels, inverter, B-RUQ lithium, and BMS — sized for Pakistan loads.',
     image: '/images/products/solar-roof.jpg',
-    seoTitle: 'Solar System Setup Karachi | 3kW 5kW 10kW Lithium Kits Pakistan',
+    seoTitle: 'Solar System Karachi | 3kW, 5kW, 10kW Setups Pakistan | B-RUQ',
     seoDescription:
-      'Complete solar system setups with lithium batteries and BMS. 3kW to 10kW packages. WhatsApp quotes and delivery across Pakistan.',
+      'Complete 3kW, 5kW and 10kW solar systems with panels, inverter, B-RUQ lithium battery and BMS for load-shedding. WhatsApp a quote, delivery across Pakistan.',
   },
 ]
 
@@ -120,7 +126,7 @@ export const brands: Brand[] = [
     origin: 'Pakistan / China import',
     summary:
       'Our own LiFePO4 brand — prismatic cell packs built for Karachi heat, hybrid inverters, and long cycle life.',
-    image: '/images/b-ruq-logo.png',
+    image: '/images/b-ruq-logo-512.png',
   },
   {
     id: 'daly',

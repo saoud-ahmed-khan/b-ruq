@@ -13,7 +13,7 @@ export function Footer() {
       <div className="site-footer__grid">
         <div>
           <img
-            src={SITE.logoPath}
+            src="/images/b-ruq-logo-320.webp"
             alt="B-RUQ logo"
             width={140}
             height={80}

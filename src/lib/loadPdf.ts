@@ -1,10 +1,10 @@
-import { jsPDF } from 'jspdf'
+import type { jsPDF } from 'jspdf'
 import { SITE } from '../data/site'
 import { PANEL_WATTS, batteryLine, bmsLine, inverterLine, plateUseLine, round1, type LoadIdea } from './loadEstimate'
 
 async function logoDataUrl(): Promise<string | null> {
   try {
-    const response = await fetch('/images/b-ruq-logo.png')
+    const response = await fetch('/images/b-ruq-logo-512.png')
     if (!response.ok) return null
     const blob = await response.blob()
     return await new Promise((resolve) => {
@@ -491,6 +491,8 @@ function drawFooter(doc: jsPDF, pageW: number, top: number, height: number, marg
 }
 
 export async function downloadLoadPdf(idea: LoadIdea): Promise<void> {
+  // Loaded on click so the PDF library is not part of every page's download.
+  const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ unit: 'mm', format: 'a4' })
   doc.setProperties({ title: 'B-RUQ Solar System Assessment', subject: 'Preliminary customer report' })
   drawLoadQuote(doc, idea, await logoDataUrl())

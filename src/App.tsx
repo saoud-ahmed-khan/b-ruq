@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { Home } from './pages/Home'
 import { Products } from './pages/Products'
@@ -12,9 +12,9 @@ import { Contact } from './pages/Contact'
 import { LoadCalculator } from './pages/LoadCalculator'
 import { NotFound } from './pages/NotFound'
 
+/** Routes only. The browser wraps them in BrowserRouter; the prerender uses StaticRouter. */
 export default function App() {
   return (
-    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -36,6 +36,5 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </BrowserRouter>
   )
 }

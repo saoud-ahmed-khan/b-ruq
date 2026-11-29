@@ -42,6 +42,7 @@ export function BlogPostPage() {
         datePublished: post.datePublished,
         dateModified: post.dateModified,
         author: post.author,
+        section: post.category,
       }),
     },
   ]
@@ -56,7 +57,10 @@ export function BlogPostPage() {
         description={post.seoDescription}
         path={path}
         image={post.image}
+        imageAlt={post.imageAlt}
         type="article"
+        published={post.datePublished}
+        modified={post.dateModified}
         jsonLd={jsonLd}
       />
 
@@ -89,6 +93,8 @@ export function BlogPostPage() {
             className="article__hero-img"
             width={1200}
             height={800}
+            fetchPriority="high"
+            decoding="async"
           />
         </header>
 

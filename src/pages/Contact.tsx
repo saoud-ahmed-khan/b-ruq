@@ -2,18 +2,31 @@ import { Seo } from '../components/Seo'
 import { Breadcrumbs } from '../components/Breadcrumbs'
 import { WhatsAppButton } from '../components/WhatsAppButton'
 import { SITE } from '../data/site'
-import { breadcrumbJsonLd, localBusinessJsonLd } from '../lib/seo'
+import { breadcrumbJsonLd, localBusinessJsonLd, webPageJsonLd } from '../lib/seo'
+
+const TITLE = 'Contact B-RUQ Karachi | WhatsApp, Phone & Saddar Showroom'
+const DESCRIPTION =
+  'Visit B-RUQ at M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi. WhatsApp +92 312 2161575 for a quote. Open Mon–Sat 11am–9pm.'
 import { generalQuoteMessage } from '../lib/whatsapp'
 
 export function Contact() {
   return (
     <>
       <Seo
-        title="Contact B-RUQ Karachi | WhatsApp Quote | Saddar Odean Center"
-        description="Visit B-RUQ at M-18, 1st Floor, Odean Center, Regal Chowk, Saddar, Karachi, or WhatsApp a quote. Quotes and delivery cover all of Pakistan."
+        title={TITLE}
+        description={DESCRIPTION}
         path="/contact"
         jsonLd={[
           { id: 'ld-local', data: localBusinessJsonLd() },
+          {
+            id: 'ld-webpage',
+            data: webPageJsonLd({
+              type: 'ContactPage',
+              name: TITLE,
+              description: DESCRIPTION,
+              path: '/contact',
+            }),
+          },
           {
             id: 'ld-breadcrumb',
             data: breadcrumbJsonLd([
@@ -30,7 +43,7 @@ export function Contact() {
             { name: 'Contact' },
           ]}
         />
-        <h1>Contact</h1>
+        <h1>Contact B-RUQ in Karachi</h1>
         <p>
           WhatsApp a quote. Open {SITE.hours}. Quotes and delivery cover all of
           Pakistan.
@@ -46,7 +59,10 @@ export function Contact() {
             <br />
             {SITE.address.country}
             <br />
-            WhatsApp: {SITE.whatsappDisplay}
+            WhatsApp:{' '}
+            <a href={`https://wa.me/${SITE.whatsappNumber}`} target="_blank" rel="noopener noreferrer">
+              {SITE.whatsappDisplay}
+            </a>
             {SITE.phones.map((phone) => (
               <span key={phone}>
                 <br />
@@ -56,6 +72,16 @@ export function Contact() {
           </address>
           <p>
             <strong>Hours:</strong> {SITE.hours}
+          </p>
+          <p>
+            <a
+              className="text-link"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`B-RUQ, ${SITE.address.full}`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get directions on Google Maps
+            </a>
           </p>
           <WhatsAppButton
             message={generalQuoteMessage()}

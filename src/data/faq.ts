@@ -31,7 +31,7 @@ export const buyerAnswers = [
       'Count the series cells first. A 12.8V LiFePO4 pack is 4S, 25.6V is 8S, and a 51.2V home bank is 16S. The Daly YH, YK, and YM boards we stock are 4–8S, so they do not run a 16S pack. Then match continuous current: YH 60A, YK 100A, YM 200A. If the inverter draws more than that, ask for a JBD, JK, or rack BMS. Prices are on WhatsApp, not on this page.',
     linkLabel: 'See Daly BMS boards',
     href: '/products/bms/daly',
-    image: '/images/bms-home.png',
+    image: '/images/bms-home.webp',
     imageAlt: 'Green BMS board with a silver cover on a white stand',
   },
   {

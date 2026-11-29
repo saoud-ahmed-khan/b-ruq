@@ -45,7 +45,7 @@ export function Header() {
       <div className="site-header__inner">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <img
-            src={SITE.logoPath}
+            src="/images/b-ruq-logo-320.webp"
             alt="B-RUQ lithium batteries, BMS and solar — Power Today Better Tomorrow"
             width={160}
             height={90}

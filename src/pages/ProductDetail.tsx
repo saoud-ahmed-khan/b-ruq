@@ -6,6 +6,7 @@ import {
   getBrand,
   getCategory,
   getVariant,
+  getVariantsByBrand,
 } from '../data/catalog'
 import { blogPosts } from '../data/blog'
 import {
@@ -32,10 +33,20 @@ export function ProductDetail() {
   const path = `/products/${category.slug}/${brand.slug}/${variant.slug}`
   const isBms = category.id === 'bms'
   const bmsName = /bms/i.test(brand.name) ? brand.name : `${brand.name} BMS`
-  const title = isBms
-    ? `${variant.name} | ${bmsName} Karachi | B-RUQ Pakistan`
-    : `${variant.name} Karachi | ${brand.name} | B-RUQ Pakistan`
-  const description = `${variant.shortDescription} WhatsApp for a quote and delivery across Pakistan.`
+  const kind =
+    category.id === 'lithium-batteries'
+      ? 'Lithium Battery'
+      : category.id === 'solar-panels'
+        ? 'Solar Panel'
+        : ''
+  const named = [variant.name, kind].filter(Boolean).join(' ')
+  // Own-brand names already start with B-RUQ; do not repeat it at the end.
+  const title = /^B-RUQ\b/.test(named)
+    ? `${named} in Karachi, Pakistan`
+    : `${named} Karachi, Pakistan | B-RUQ`
+  const description = `${variant.shortDescription} ${isBms ? bmsName : brand.name} from B-RUQ, Saddar, Karachi. Ask the price on WhatsApp — delivery across Pakistan.`
+  const imageAlt = `${variant.name} — ${category.name.toLowerCase()} at B-RUQ Karachi`
+  const siblings = getVariantsByBrand(brand.id).filter((v) => v.id !== variant.id)
 
   const guides =
     category.id === 'bms'
@@ -49,6 +60,7 @@ export function ProductDetail() {
         description={description}
         path={path}
         image={variant.image}
+        imageAlt={imageAlt}
         type="product"
         jsonLd={[
           {
@@ -74,6 +86,7 @@ export function ProductDetail() {
               brand: brand.name,
               category: category.name,
               path,
+              specs: variant.specs,
             }),
           },
         ]}
@@ -83,9 +96,11 @@ export function ProductDetail() {
         <div className="detail-layout__media">
           <img
             src={variant.image}
-            alt={variant.name}
+            alt={imageAlt}
             width={1200}
             height={900}
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
         <div className="detail-layout__body">
@@ -119,7 +134,7 @@ export function ProductDetail() {
       </div>
 
       <section className="section" aria-labelledby="specs-heading">
-        <h2 id="specs-heading">Specifications</h2>
+        <h2 id="specs-heading">{variant.name} specifications</h2>
         <dl className="spec-grid">
           {Object.entries(variant.specs).map(([k, v]) => (
             <div key={k}>
@@ -129,6 +144,19 @@ export function ProductDetail() {
           ))}
         </dl>
       </section>
+
+      {siblings.length > 0 ? (
+        <section className="section" aria-labelledby="more-heading">
+          <h2 id="more-heading">More {isBms ? bmsName : brand.name} options</h2>
+          <ul className="link-list">
+            {siblings.map((v) => (
+              <li key={v.id}>
+                <Link to={`/products/${category.slug}/${brand.slug}/${v.slug}`}>{v.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {guides.length > 0 ? (
         <section className="section" aria-labelledby="learn-heading">
