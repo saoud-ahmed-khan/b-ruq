@@ -121,6 +121,7 @@ export function plateLine(plateCount: number): string {
 }
 
 export function plateUseLine(plateCount: number): string {
+  if (plateCount === 1) return 'This 1 plate runs your daytime loads and recharges the battery for the night.'
   return `These ${plateCount} plates run your daytime loads and recharge the battery for the night.`
 }
 
