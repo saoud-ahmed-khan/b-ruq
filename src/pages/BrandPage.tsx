@@ -91,10 +91,8 @@ export function BrandPage() {
                   <p>{v.shortDescription}</p>
                   <WhatsAppButton
                     message={productQuoteMessage({
-                      category: category.name,
-                      brand: brand.name,
                       product: v.name,
-                      sku: v.sku,
+                      path,
                     })}
                     label="Request quote"
                     variant="ghost"

@@ -49,14 +49,16 @@ export function Products() {
         {categories.map((c) => (
           <Link key={c.id} to={`/products/${c.slug}`} className="category-tile">
             <img
-              src={c.image}
+              src={c.id === 'bms' ? '/images/bms-home.png' : c.image}
               alt={
-                c.id === 'lithium-batteries'
-                  ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
-                  : `${c.name} from B-RUQ in Karachi`
+                c.id === 'bms'
+                  ? 'Green BMS board with a silver cover on a white stand'
+                  : c.id === 'lithium-batteries'
+                    ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
+                    : `${c.name} from B-RUQ in Karachi`
               }
-              width={1200}
-              height={800}
+              width={c.id === 'bms' ? 1672 : 1200}
+              height={c.id === 'bms' ? 941 : 800}
               loading="lazy"
             />
             <div>

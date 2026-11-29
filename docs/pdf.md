@@ -12,6 +12,6 @@ The first table is the reader’s own appliances: name, quantity, rated power, a
 
 A gold-bordered note, “DESIGN VALIDATION REQUIRED”, says this is an initial sizing concept, not a final engineering design.
 
-The footer is navy. It gives the Saddar showroom address, WhatsApp +92 334 0394150, hours Mon–Sat 11:00–21:00 PKT, “Quotes and delivery across Pakistan.”, and “PAGE 1”.
+The footer is navy. It gives the Saddar showroom address, WhatsApp +92 312 2161575, phones +92 334 0394152 and +92 327 3712927, hours Mon–Sat 11:00–21:00 PKT, “Quotes and delivery across Pakistan.”, and “PAGE 1”.
 
 The PDF uses the numbers from that reader’s loads. It does not include a price.

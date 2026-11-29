@@ -68,13 +68,16 @@ export function CategoryPage() {
     ),
   })
 
+  const heroImage =
+    category.id === 'bms' ? '/images/bms-category-hero.png' : category.image
+
   return (
     <>
       <Seo
         title={category.seoTitle}
         description={category.seoDescription}
         path={`/products/${category.slug}`}
-        image={category.image}
+        image={heroImage}
         jsonLd={jsonLd}
       />
       <div className="page-hero page-hero--split">
@@ -90,23 +93,48 @@ export function CategoryPage() {
           <p>{category.headline}</p>
           <p>{category.summary}</p>
           <WhatsAppButton
-            message={generalQuoteMessage(category.name)}
+            message={generalQuoteMessage()}
             label="Request quote"
           />
         </div>
         <img
-          src={category.image}
+          src={heroImage}
           alt={
-            category.id === 'lithium-batteries'
-              ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
-              : `${category.name} available from B-RUQ Karachi`
+            category.id === 'bms'
+              ? 'Silver BMS plate on a green circuit board beside a lithium battery pack'
+              : category.id === 'lithium-batteries'
+                ? 'Black B-RUQ lithium battery with gold eagle logo and red positive terminal'
+                : `${category.name} available from B-RUQ Karachi`
           }
+          width={category.id === 'bms' ? 1672 : 1200}
+          height={category.id === 'bms' ? 941 : 800}
           className="page-hero__img"
         />
       </div>
 
       <section className="section" aria-labelledby="brands-heading">
         <h2 id="brands-heading">Brands</h2>
+        {category.id === 'lithium-batteries' ||
+        category.id === 'bms' ||
+        category.id === 'solar-panels' ||
+        category.id === 'solar-systems' ? (
+          <>
+            <p className="section__intro">
+              {category.id === 'lithium-batteries'
+                ? 'Sizing the bank?'
+                : category.id === 'bms'
+                  ? 'Matching a board to the load?'
+                  : category.id === 'solar-panels'
+                    ? 'How many plates?'
+                    : 'Choosing a system size?'}
+            </p>
+            <p>
+              <Link to="/load-calculator" className="header-wa">
+                Load calculator
+              </Link>
+            </p>
+          </>
+        ) : null}
         <div className="brand-grid">
           {brands.map((b) => (
             <Link

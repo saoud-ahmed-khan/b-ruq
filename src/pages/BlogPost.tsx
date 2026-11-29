@@ -108,7 +108,7 @@ export function BlogPostPage() {
             <h2>WhatsApp a quote</h2>
             <p>Quotes and delivery cover all of Pakistan.</p>
             <WhatsAppButton
-              message={generalQuoteMessage(post.focusKeyword)}
+              message={generalQuoteMessage()}
             />
             <p>
               {post.category === 'BMS' ? (
@@ -131,7 +131,7 @@ export function BlogPostPage() {
                 </Link>
               ) : post.category === 'Systems' ? (
                 <>
-                  <Link to="/load-calculator" className="text-link">
+                  <Link to="/load-calculator" className="header-wa">
                     Load calculator
                   </Link>
                   {' · '}

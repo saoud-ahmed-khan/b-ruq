@@ -45,15 +45,17 @@ export function Contact() {
             {SITE.address.city}, {SITE.address.region}
             <br />
             {SITE.address.country}
+            <br />
+            WhatsApp: {SITE.whatsappDisplay}
+            {SITE.phones.map((phone) => (
+              <span key={phone}>
+                <br />
+                Phone: <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>
+              </span>
+            ))}
           </address>
           <p>
             <strong>Hours:</strong> {SITE.hours}
-          </p>
-          <p>
-            <strong>Email:</strong> {SITE.emailPlaceholder}
-          </p>
-          <p>
-            <strong>WhatsApp:</strong> +{SITE.whatsappNumber.replace(/\D/g, '')}
           </p>
           <WhatsAppButton
             message={generalQuoteMessage()}

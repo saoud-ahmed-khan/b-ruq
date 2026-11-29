@@ -101,7 +101,7 @@ export function localBusinessJsonLd() {
     url: SITE.siteUrl,
     image: absoluteUrl('/images/hero-ev-solar.png'),
     logo: absoluteUrl(SITE.logoPath),
-    telephone: '+923340394150',
+    telephone: '+923122161575',
     address: {
       '@type': 'PostalAddress',
       streetAddress: SITE.address.street,
@@ -128,7 +128,7 @@ export function localBusinessJsonLd() {
     ],
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+923340394150',
+      telephone: '+923122161575',
       contactType: 'sales',
       areaServed: 'PK',
       availableLanguage: 'en',

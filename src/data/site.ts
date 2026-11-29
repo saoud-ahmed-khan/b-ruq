@@ -24,21 +24,23 @@ export const SITE = {
     latitude: 24.8615,
     longitude: 67.0271,
   },
-  /** Live owner number: +92 334 0394150 → wa.me/923340394150 */
+  /** WhatsApp chat number: +92 312 2161575 → wa.me/923122161575 */
+  whatsappDisplay: '+92 312 2161575',
   whatsappNumber:
-    (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() ||
-    '923340394150',
+    (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.replace(/\D/g, '') ||
+    '923122161575',
+  /** Call numbers. These are not the WhatsApp button. */
+  phones: ['+92 334 0394152', '+92 327 3712927'] as const,
   whatsappIsPlaceholder: (() => {
     const n = (
-      (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() ||
-      '923340394150'
-    ).replace(/\D/g, '')
+      (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.replace(/\D/g, '') ||
+      '923122161575'
+    )
     return !n || n === '923000000000'
   })(),
   /** Public canonical origin. Do not swap this for the dev server origin. */
   siteUrl: 'https://b-ruq.com',
   logoPath: '/images/b-ruq-logo.png',
-  emailPlaceholder: 'quotes@b-ruq.pk',
   hours: 'Mon–Sat 11:00–21:00 PKT',
   /** Discovery / SEO keyword set — BMS terms weighted, all lines present */
   keywords: [

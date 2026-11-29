@@ -23,14 +23,53 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       className={`wa-btn wa-btn--${variant} ${className}`.trim()}
-      aria-label={`${label} — opens WhatsApp`}
+      aria-label={
+        variant === 'fab'
+          ? 'Need a Quote? Chat with us on WhatsApp'
+          : `${label} — opens WhatsApp`
+      }
     >
-      {showIcon ? <WhatsAppIcon /> : null}
-      <span>{label}</span>
+      {variant === 'fab' ? (
+        <>
+          <span className="wa-btn__pill">
+            <span className="wa-btn__chat" aria-hidden="true">
+              <ChatIcon />
+            </span>
+            <span className="wa-btn__rule" aria-hidden="true" />
+            <span className="wa-btn__copy">
+              <span className="wa-btn__title">Need a Quote?</span>
+              <span className="wa-btn__sub">Chat with us on WhatsApp</span>
+            </span>
+          </span>
+          <span className="wa-btn__mark">{showIcon ? <WhatsAppIcon /> : null}</span>
+        </>
+      ) : (
+        <>
+          {showIcon ? <WhatsAppIcon /> : null}
+          <span>{label}</span>
+        </>
+      )}
       {SITE.whatsappIsPlaceholder && variant !== 'fab' ? (
         <span className="wa-btn__hint">Number pending</span>
       ) : null}
     </a>
+  )
+}
+
+function ChatIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        d="M6.1 5.4h11.4a2.1 2.1 0 0 1 2.1 2.1v6.6a2.1 2.1 0 0 1-2.1 2.1H10l-3.4 2.6v-2.6H6.1a2.1 2.1 0 0 1-2.1-2.1V7.5a2.1 2.1 0 0 1 2.1-2.1z"
+      />
+      <circle cx="8.3" cy="10.8" r="0.95" fill="currentColor" />
+      <circle cx="12" cy="10.8" r="0.95" fill="currentColor" />
+      <circle cx="15.7" cy="10.8" r="0.95" fill="currentColor" />
+    </svg>
   )
 }
 

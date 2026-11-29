@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { categories } from '../data/catalog'
 import { SITE } from '../data/site'
@@ -19,6 +19,26 @@ const nav = [
 
 export function Header() {
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    const root = document.body
+    if (open) {
+      root.classList.add('nav-open')
+      return
+    }
+    const mobile = window.matchMedia('(max-width: 959px)').matches
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!mobile || reduce) {
+      root.classList.remove('nav-open')
+      return
+    }
+    const timer = window.setTimeout(() => root.classList.remove('nav-open'), 520)
+    return () => window.clearTimeout(timer)
+  }, [open])
+
+  useEffect(() => {
+    return () => document.body.classList.remove('nav-open')
+  }, [])
 
   return (
     <header className="site-header">
@@ -56,6 +76,9 @@ export function Header() {
             ))}
           </ul>
           <div className="header-actions">
+            <Link to="/load-calculator" className="header-wa" onClick={() => setOpen(false)}>
+              Load calculator
+            </Link>
             <WhatsAppButton
               message={generalQuoteMessage()}
               label="Request quote"
@@ -68,7 +91,7 @@ export function Header() {
         <div className="header-tools">
           <button
             type="button"
-            className="nav-toggle"
+            className={`nav-toggle${open ? ' is-open' : ''}`}
             aria-expanded={open}
             aria-controls="primary-nav"
             onClick={() => setOpen((v) => !v)}
